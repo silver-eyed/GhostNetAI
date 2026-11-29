@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -180,15 +181,24 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
 
   /// Interpolates the theme color smoothly between Cyan and Gold
   Color _getDynamicThemeColor(double goldFactor) {
-    const cyanColor = Color(0xFF4DFF88);
+    final baseColor = Color(SettingsService.instance.hudColor);
     const purpleColor = Color(0xFFBA68C8);
     const goldColor = Color(0xFFFFB300);
 
     if (goldFactor <= 0.5) {
-      return Color.lerp(cyanColor, purpleColor, goldFactor * 2.0)!;
+      return Color.lerp(baseColor, purpleColor, goldFactor * 2.0)!;
     } else {
       return Color.lerp(purpleColor, goldColor, (goldFactor - 0.5) * 2.0)!;
     }
+  }
+
+  ImageProvider _hologramImage(String assetPath) {
+    final path = SettingsService.instance.customHologramPath;
+    if (path != null && path.isNotEmpty) {
+      final f = File(path);
+      if (f.existsSync()) return FileImage(f);
+    }
+    return AssetImage(assetPath);
   }
 
   @override
@@ -1030,8 +1040,8 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                   // Base Cyan Hologram Suit (Idle / Standby)
                   Opacity(
                     opacity: cyanOpacity,
-                    child: Image.asset(
-                      'assets/images/jarvis_male_hologram.png',
+                    child: Image(
+                      image: _hologramImage('assets/images/jarvis_male_hologram.png'),
                       width: avatarWidth,
                       height: avatarHeight,
                       fit: BoxFit.contain,
@@ -1042,8 +1052,8 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                   if (purpleOpacity > 0.01)
                     Opacity(
                       opacity: purpleOpacity,
-                      child: Image.asset(
-                        'assets/images/jarvis_male_hologram_purple.png',
+                      child: Image(
+                        image: _hologramImage('assets/images/jarvis_male_hologram_purple.png'),
                         width: avatarWidth,
                         height: avatarHeight,
                         fit: BoxFit.contain,
@@ -1054,8 +1064,8 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                   if (goldOpacity > 0.01)
                     Opacity(
                       opacity: goldOpacity,
-                      child: Image.asset(
-                        'assets/images/jarvis_male_hologram_gold.png',
+                      child: Image(
+                        image: _hologramImage('assets/images/jarvis_male_hologram_gold.png'),
                         width: avatarWidth,
                         height: avatarHeight,
                         fit: BoxFit.contain,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../services/app_usage_service.dart';
 import '../../services/commute_traffic_service.dart';
@@ -18,6 +19,7 @@ import '../../services/settings_service.dart';
 import '../../services/smart_home_service.dart';
 import '../../services/system_diagnostics_service.dart';
 import '../../services/vision_perception_service.dart';
+import '../../services/hologram_image_service.dart';
 import '../../services/voice_service.dart';
 import '../../services/workflow_service.dart';
 import '../../widgets/air_gestures_hud_widget.dart';
@@ -107,6 +109,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
         children: [
           _sectionTitle('GHOST Screen (HUD Visual Style)'),
           _screenStyleCard(theme),
+          const SizedBox(height: 20),
+          _sectionTitle('🎨 HUD Color'),
+          _hudColorCard(theme),
+          const SizedBox(height: 20),
+          _sectionTitle('🖼️ Custom Hologram'),
+          _hologramUploadCard(theme),
           const SizedBox(height: 20),
           _sectionTitle('Always-On Voice & Speech Synthesis'),
           _voiceCard(theme),
@@ -341,6 +349,126 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
   // ---------------------------------------------------------------------------
   // 1. Voice & Speech Synthesis Card
   // ---------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------
+  // HUD Color Picker
+  // ---------------------------------------------------------------------------
+  Widget _hudColorCard(ThemeData theme) {
+    final presets = <int, String>{
+      0xFF4DFF88: 'Green',
+      0xFF00E5FF: 'Cyan',
+      0xFF448AFF: 'Blue',
+      0xFFBA68C8: 'Purple',
+      0xFFFF4081: 'Pink',
+      0xFFFF5252: 'Red',
+      0xFFFFB300: 'Gold',
+    };
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('HUD color',
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 14,
+              runSpacing: 12,
+              children: presets.entries.map((e) {
+                final selected = _settings.hudColor == e.key;
+                return GestureDetector(
+                  onTap: () => _settings.setHudColor(e.key),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: Color(e.key),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: selected ? Colors.white : Colors.transparent,
+                              width: 3),
+                          boxShadow: [
+                            BoxShadow(
+                                color: Color(e.key).withValues(alpha: 0.6),
+                                blurRadius: 10),
+                          ],
+                        ),
+                        child: selected
+                            ? const Icon(Icons.check, color: Colors.white, size: 20)
+                            : null,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(e.value, style: const TextStyle(fontSize: 10)),
+                    ],
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Custom Hologram Upload
+  // ---------------------------------------------------------------------------
+  Widget _hologramUploadCard(ThemeData theme) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Custom hologram',
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+            const SizedBox(height: 8),
+            const Text('Upload any image to turn it into your hologram.',
+                style: TextStyle(fontSize: 12)),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                ElevatedButton.icon(
+                  onPressed: _pickHologramImage,
+                  icon: const Icon(Icons.image_outlined),
+                  label: const Text('Upload image'),
+                ),
+                const SizedBox(width: 12),
+                if (_settings.customHologramPath != null)
+                  TextButton.icon(
+                    onPressed: () => _settings.setCustomHologramPath(null),
+                    icon: const Icon(Icons.restore),
+                    label: const Text('Reset to default'),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _pickHologramImage() async {
+    final picker = ImagePicker();
+    final XFile? file = await picker.pickImage(source: ImageSource.gallery);
+    if (file == null) return;
+    final path = await HologramImageService.makeHologram(file.path);
+    if (!mounted) return;
+    if (path != null && path.isNotEmpty) {
+      await _settings.setCustomHologramPath(path);
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Hologram updated')));
+      }
+    } else if (mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Could not process image')));
+    }
+  }
+
   Widget _voiceCard(ThemeData theme) {
     final neuralVoiceOptions = [
       ('en-US-AriaNeural', 'Aria (US Neural - Female, Motoko tone)', 'Mature, calm, confident'),

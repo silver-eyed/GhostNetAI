@@ -233,6 +233,28 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// User-selected HUD color (default: green).
+  int get hudColor => _prefs?.getInt('hud_color') ?? 0xFF4DFF88;
+  Future<void> setHudColor(int value) async {
+    await _prefs?.setInt('hud_color', value);
+    notifyListeners();
+  }
+
+  /// Path to a user-uploaded custom hologram image (null/empty = use default).
+  String? get customHologramPath {
+    final p = _prefs?.getString('custom_hologram_path');
+    return (p == null || p.isEmpty) ? null : p;
+  }
+
+  Future<void> setCustomHologramPath(String? value) async {
+    if (value == null || value.isEmpty) {
+      await _prefs?.remove('custom_hologram_path');
+    } else {
+      await _prefs?.setString('custom_hologram_path', value);
+    }
+    notifyListeners();
+  }
+
   /// Whether GHOST listens continuously like Google Home without tapping.
   bool get jarvisAlwaysOn => _prefs?.getBool('jarvis_always_on') ?? true;
   Future<void> setJarvisAlwaysOn(bool value) async {
