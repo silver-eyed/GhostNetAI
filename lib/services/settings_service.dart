@@ -16,7 +16,7 @@ enum AppMode { agent, chat, ghost }
 ///
 /// - [arcReactor]: Arc Reactor (3D spherical consciousness core with gyroscopic armillary rings).
 /// - [ghost]: Ghost (3D Iron Man hologram suit avatar with reactive telemetry).
-enum JarvisScreenStyle { arcReactor, ghost }
+enum GhostScreenStyle { arcReactor, ghost }
 
 /// Central, observable store for all user-configurable settings.
 ///
@@ -219,17 +219,17 @@ class SettingsService extends ChangeNotifier {
   // ------------------------------------------------------------------
 
   /// Visual HUD display style for GHOST mode.
-  /// Options: [JarvisScreenStyle.arcReactor] ("Arc Reactor"), [JarvisScreenStyle.ghost] ("Ghost").
-  JarvisScreenStyle get jarvisScreenStyle {
-    final raw = _prefs?.getString('jarvis_screen_style') ?? 'ghost';
-    return JarvisScreenStyle.values.firstWhere(
+  /// Options: [GhostScreenStyle.arcReactor] ("Arc Reactor"), [GhostScreenStyle.ghost] ("Ghost").
+  GhostScreenStyle get ghostScreenStyle {
+    final raw = _prefs?.getString('ghost_screen_style') ?? 'ghost';
+    return GhostScreenStyle.values.firstWhere(
       (s) => s.name == raw,
-      orElse: () => JarvisScreenStyle.ghost,
+      orElse: () => GhostScreenStyle.ghost,
     );
   }
 
-  Future<void> setJarvisScreenStyle(JarvisScreenStyle value) async {
-    await _prefs?.setString('jarvis_screen_style', value.name);
+  Future<void> setGhostScreenStyle(GhostScreenStyle value) async {
+    await _prefs?.setString('ghost_screen_style', value.name);
     notifyListeners();
   }
 
@@ -256,41 +256,41 @@ class SettingsService extends ChangeNotifier {
   }
 
   /// Whether GHOST listens continuously like Google Home without tapping.
-  bool get jarvisAlwaysOn => _prefs?.getBool('jarvis_always_on') ?? true;
-  Future<void> setJarvisAlwaysOn(bool value) async {
-    await _prefs?.setBool('jarvis_always_on', value);
+  bool get ghostAlwaysOn => _prefs?.getBool('ghost_always_on') ?? true;
+  Future<void> setGhostAlwaysOn(bool value) async {
+    await _prefs?.setBool('ghost_always_on', value);
     notifyListeners();
   }
 
   /// Voice profile: 'paul' (British Ghost), 'friday' (Irish), 'stark' (US), 'kip' (Deep), 'cortana' (Smooth).
-  String get jarvisVoice => _prefs?.getString('jarvis_voice') ?? 'paul';
-  Future<void> setJarvisVoice(String value) async {
-    await _prefs?.setString('jarvis_voice', value);
+  String get ghostVoice => _prefs?.getString('ghost_voice') ?? 'paul';
+  Future<void> setGhostVoice(String value) async {
+    await _prefs?.setString('ghost_voice', value);
     notifyListeners();
   }
 
   /// Studio Neural Voice (Edge-TTS) for ultra-realistic human speech.
   /// Defaults to en-US-AriaNeural (mature female Motoko-style).
-  String get jarvisNeuralVoice =>
-      _prefs?.getString('jarvis_neural_voice') ?? 'en-US-AriaNeural';
-  Future<void> setJarvisNeuralVoice(String value) async {
-    await _prefs?.setString('jarvis_neural_voice', value);
+  String get ghostNeuralVoice =>
+      _prefs?.getString('ghost_neural_voice') ?? 'en-US-AriaNeural';
+  Future<void> setGhostNeuralVoice(String value) async {
+    await _prefs?.setString('ghost_neural_voice', value);
     notifyListeners();
   }
 
   /// Whether to prioritize ultra-realistic neural human voices over offline TTS.
   bool get useNeuralVoice =>
-      _prefs?.getBool('jarvis_use_neural_voice') ?? true;
+      _prefs?.getBool('ghost_use_neural_voice') ?? true;
   Future<void> setUseNeuralVoice(bool value) async {
-    await _prefs?.setBool('jarvis_use_neural_voice', value);
+    await _prefs?.setBool('ghost_use_neural_voice', value);
     notifyListeners();
   }
 
   /// Self-evolving skills & workflows like Hermes Agent.
-  bool get jarvisWorkflowsEnabled =>
-      _prefs?.getBool('jarvis_workflows_enabled') ?? true;
-  Future<void> setJarvisWorkflowsEnabled(bool value) async {
-    await _prefs?.setBool('jarvis_workflows_enabled', value);
+  bool get ghostWorkflowsEnabled =>
+      _prefs?.getBool('ghost_workflows_enabled') ?? true;
+  Future<void> setGhostWorkflowsEnabled(bool value) async {
+    await _prefs?.setBool('ghost_workflows_enabled', value);
     notifyListeners();
   }
 
@@ -412,10 +412,10 @@ class SettingsService extends ChangeNotifier {
   }
 
   /// Ghost Eye Multimodal Camera Perception
-  bool get jarvisEyeEnabled =>
-      _prefs?.getBool('jarvis_eye_enabled') ?? true;
-  Future<void> setJarvisEyeEnabled(bool value) async {
-    await _prefs?.setBool('jarvis_eye_enabled', value);
+  bool get ghostEyeEnabled =>
+      _prefs?.getBool('ghost_eye_enabled') ?? true;
+  Future<void> setGhostEyeEnabled(bool value) async {
+    await _prefs?.setBool('ghost_eye_enabled', value);
     notifyListeners();
   }
 
@@ -432,10 +432,10 @@ class SettingsService extends ChangeNotifier {
   // ------------------------------------------------------------------
 
   /// Master switch: whether GHOST can speak up proactively on its own
-  bool get jarvisAutoSpeakEnabled =>
-      _prefs?.getBool('jarvis_auto_speak_enabled') ?? true;
-  Future<void> setJarvisAutoSpeakEnabled(bool value) async {
-    await _prefs?.setBool('jarvis_auto_speak_enabled', value);
+  bool get ghostAutoSpeakEnabled =>
+      _prefs?.getBool('ghost_auto_speak_enabled') ?? true;
+  Future<void> setGhostAutoSpeakEnabled(bool value) async {
+    await _prefs?.setBool('ghost_auto_speak_enabled', value);
     notifyListeners();
   }
 

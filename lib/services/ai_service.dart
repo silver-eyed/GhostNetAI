@@ -20,7 +20,7 @@ class AiException implements Exception {
 }
 
 /// Structured intent classification result for GHOST mode.
-enum JarvisIntentType {
+enum GhostIntentType {
   chat,
   action,
   system,
@@ -55,14 +55,14 @@ enum JarvisIntentType {
   networkAudit,
 }
 
-class JarvisIntent {
-  final JarvisIntentType type;
+class GhostIntent {
+  final GhostIntentType type;
   final String spoken;
   final String? actionGoal;
   final String? systemCommand;
   final String? toolArg;
 
-  const JarvisIntent({
+  const GhostIntent({
     required this.type,
     required this.spoken,
     this.actionGoal,
@@ -70,7 +70,7 @@ class JarvisIntent {
     this.toolArg,
   });
 
-  factory JarvisIntent.fallback(String command) {
+  factory GhostIntent.fallback(String command) {
     final lower = command.toLowerCase().trim();
 
     // 0. Ghost Eye Optical Vision check
@@ -80,8 +80,8 @@ class JarvisIntent {
         lower.contains('inspect this') ||
         lower.contains('ghost eye') ||
         lower.contains('what do you see')) {
-      return JarvisIntent(
-        type: JarvisIntentType.vision,
+      return GhostIntent(
+        type: GhostIntentType.vision,
         spoken: 'Ghost Eye optical sensors active, sir.',
         toolArg: command,
       );
@@ -94,8 +94,8 @@ class JarvisIntent {
         lower.startsWith('save macro') ||
         lower.startsWith('replay macro') ||
         lower.startsWith('run macro')) {
-      return JarvisIntent(
-        type: JarvisIntentType.macro,
+      return GhostIntent(
+        type: GhostIntentType.macro,
         spoken: 'Accessing autonomous macro recorder, sir.',
         toolArg: command,
       );
@@ -111,8 +111,8 @@ class JarvisIntent {
         lower.contains('turn on light') ||
         lower.contains('turn off light') ||
         lower.contains('desk lamp')) {
-      return JarvisIntent(
-        type: JarvisIntentType.smartHome,
+      return GhostIntent(
+        type: GhostIntentType.smartHome,
         spoken: 'Accessing smart home and IoT telemetry, sir.',
         toolArg: command,
       );
@@ -124,8 +124,8 @@ class JarvisIntent {
         lower.contains('drive time') ||
         lower.contains('when should i leave') ||
         lower.contains('travel time')) {
-      return JarvisIntent(
-        type: JarvisIntentType.commute,
+      return GhostIntent(
+        type: GhostIntentType.commute,
         spoken: 'Analyzing traffic conditions and commute routes, sir.',
         toolArg: command,
       );
@@ -149,8 +149,8 @@ class JarvisIntent {
           lower.contains('stop') ||
           lower.contains('cancel') ||
           lower.contains('stand down');
-      return JarvisIntent(
-        type: JarvisIntentType.workflow,
+      return GhostIntent(
+        type: GhostIntentType.workflow,
         spoken: isDisarm
             ? 'Standing down Sentry Protocol, sir. Security watchdog disarmed.'
             : 'Sentry Protocol active, sir. Motion sensors armed. Security perimeter established.',
@@ -165,8 +165,8 @@ class JarvisIntent {
         lower.contains('touchless') ||
         lower.contains('hand wave gesture')) {
       final isOff = lower.contains('off') || lower.contains('disable') || lower.contains('deactivat') || lower.contains('stop');
-      return JarvisIntent(
-        type: JarvisIntentType.airGestures,
+      return GhostIntent(
+        type: GhostIntentType.airGestures,
         spoken: isOff
             ? 'Air gesture sensors disengaged, sir.'
             : 'Zero-touch air gestures engaged, sir. Proximity sensors active.',
@@ -181,8 +181,8 @@ class JarvisIntent {
         lower.contains('charge speed') ||
         lower.contains('charging wattage') ||
         lower.contains('charging speed')) {
-      return JarvisIntent(
-        type: JarvisIntentType.chargingTelemetry,
+      return GhostIntent(
+        type: GhostIntentType.chargingTelemetry,
         spoken: 'Accessing Arc Reactor charging telemetry, sir.',
         toolArg: command,
       );
@@ -194,8 +194,8 @@ class JarvisIntent {
         lower.contains('voice translator') ||
         lower.startsWith('translate between') ||
         lower.contains('diplomat translator')) {
-      return JarvisIntent(
-        type: JarvisIntentType.polyglotDiplomat,
+      return GhostIntent(
+        type: GhostIntentType.polyglotDiplomat,
         spoken: 'Polyglot Diplomat initialized, sir.',
         toolArg: command,
       );
@@ -206,8 +206,8 @@ class JarvisIntent {
         lower.contains('deceptive lockout') ||
         lower.contains('kernel panic screen') ||
         lower.contains('emergency lockdown')) {
-      return JarvisIntent(
-        type: JarvisIntentType.codeBlack,
+      return GhostIntent(
+        type: GhostIntentType.codeBlack,
         spoken: 'Code Black deceptive lockout protocol engaging, sir.',
         toolArg: command,
       );
@@ -219,8 +219,8 @@ class JarvisIntent {
         lower.contains('screen copilot') ||
         lower.contains('screen assistant')) {
       final isOff = lower.contains('hide') || lower.contains('close') || lower.contains('stop') || lower.contains('dismiss');
-      return JarvisIntent(
-        type: JarvisIntentType.floatingCopilot,
+      return GhostIntent(
+        type: GhostIntentType.floatingCopilot,
         spoken: isOff ? 'Floating co-pilot dismissed, sir.' : 'Holographic floating co-pilot active, sir.',
         toolArg: command,
       );
@@ -234,8 +234,8 @@ class JarvisIntent {
         lower.contains('airspace radar') ||
         lower.contains('where is the iss') ||
         lower.contains('satellite pass')) {
-      return JarvisIntent(
-        type: JarvisIntentType.airspaceRadar,
+      return GhostIntent(
+        type: GhostIntentType.airspaceRadar,
         spoken: 'Scanning regional airspace and orbital tracking feeds, sir.',
         toolArg: command,
       );
@@ -246,8 +246,8 @@ class JarvisIntent {
         lower.startsWith('process this dump') ||
         lower.startsWith('decouple:') ||
         (lower.contains(' and ') && (lower.contains('remind') || lower.contains('schedule')) && (lower.contains('draft') || lower.contains('whatsapp') || lower.contains('todo') || lower.contains('calculate')))) {
-      return JarvisIntent(
-        type: JarvisIntentType.multiTaskDump,
+      return GhostIntent(
+        type: GhostIntentType.multiTaskDump,
         spoken: 'Deconstructing chaotic multi-task dump into parallel directives, sir.',
         toolArg: command,
       );
@@ -262,8 +262,8 @@ class JarvisIntent {
         lower.contains('split this bill') ||
         lower.contains('solve math') ||
         lower.contains('analyze circuit')) {
-      return JarvisIntent(
-        type: JarvisIntentType.opticalSolver,
+      return GhostIntent(
+        type: GhostIntentType.opticalSolver,
         spoken: 'Real-time optical HUD solver active, sir.',
         toolArg: command,
       );
@@ -277,8 +277,8 @@ class JarvisIntent {
         lower.contains('network devices') ||
         lower.contains('network security') ||
         lower.contains('port scan')) {
-      return JarvisIntent(
-        type: JarvisIntentType.networkAudit,
+      return GhostIntent(
+        type: GhostIntentType.networkAudit,
         spoken: 'Initiating tactical network cyber security audit, sir.',
         toolArg: command,
       );
@@ -289,8 +289,8 @@ class JarvisIntent {
         lower.contains('morning briefing') ||
         lower.contains('start my morning') ||
         lower.contains('morning routine')) {
-      return const JarvisIntent(
-        type: JarvisIntentType.routine,
+      return const GhostIntent(
+        type: GhostIntentType.routine,
         spoken: 'Good morning, sir. Preparing your morning briefing now.',
         toolArg: 'morning',
       );
@@ -303,8 +303,8 @@ class JarvisIntent {
         lower.contains('bedtime routine') ||
         lower == 'time for bed') &&
         !lower.contains('story')) {
-      return const JarvisIntent(
-        type: JarvisIntentType.routine,
+      return const GhostIntent(
+        type: GhostIntentType.routine,
         spoken: 'Initiating Night Protocol for you now, sir.',
         toolArg: 'evening',
       );
@@ -317,8 +317,8 @@ class JarvisIntent {
         lower.contains('solana') ||
         lower.contains('stock market') ||
         lower.contains('btc price')) {
-      return JarvisIntent(
-        type: JarvisIntentType.finance,
+      return GhostIntent(
+        type: GhostIntentType.finance,
         spoken: 'Scanning financial markets and cryptocurrency telemetry, sir.',
         toolArg: command,
       );
@@ -331,8 +331,8 @@ class JarvisIntent {
         lower.contains('cricket') ||
         lower.contains('nba') ||
         lower.contains('premier league')) {
-      return JarvisIntent(
-        type: JarvisIntentType.sports,
+      return GhostIntent(
+        type: GhostIntentType.sports,
         spoken: 'Checking sports feeds and match fixtures, sir.',
         toolArg: command,
       );
@@ -347,8 +347,8 @@ class JarvisIntent {
         lower == 'my tasks' ||
         lower == 'show tasks' ||
         lower.contains('pending tasks')) {
-      return JarvisIntent(
-        type: JarvisIntentType.todo,
+      return GhostIntent(
+        type: GhostIntentType.todo,
         spoken: 'Accessing your task agenda, sir.',
         toolArg: command,
       );
@@ -361,8 +361,8 @@ class JarvisIntent {
         lower.contains('search my notes') ||
         lower.contains('in my notes') ||
         lower.contains('what did i note')) {
-      return JarvisIntent(
-        type: JarvisIntentType.notes,
+      return GhostIntent(
+        type: GhostIntentType.notes,
         spoken: 'Accessing your personal knowledge base, sir.',
         toolArg: command,
       );
@@ -375,8 +375,8 @@ class JarvisIntent {
         lower.startsWith('remind me to ') ||
         lower.startsWith('set a reminder') ||
         lower.contains('reminder for')) {
-      return JarvisIntent(
-        type: JarvisIntentType.calendar,
+      return GhostIntent(
+        type: GhostIntentType.calendar,
         spoken: 'Accessing your calendar schedule and reminders, sir.',
         toolArg: command,
       );
@@ -389,8 +389,8 @@ class JarvisIntent {
         lower.contains('read mail') ||
         lower.contains('draft reply') ||
         lower.contains('summarize email')) {
-      return JarvisIntent(
-        type: JarvisIntentType.email,
+      return GhostIntent(
+        type: GhostIntentType.email,
         spoken: 'Accessing email stream, sir.',
         toolArg: command,
       );
@@ -407,8 +407,8 @@ class JarvisIntent {
         lower.startsWith('send text') ||
         lower.startsWith('send sms') ||
         lower.startsWith('text to ')) {
-      return JarvisIntent(
-        type: JarvisIntentType.message,
+      return GhostIntent(
+        type: GhostIntentType.message,
         spoken: 'Accessing communications telemetry, sir.',
         toolArg: command,
       );
@@ -420,8 +420,8 @@ class JarvisIntent {
         lower.contains('explain this screen') ||
         lower.contains('describe screen') ||
         lower.contains('what do you see')) {
-      return JarvisIntent(
-        type: JarvisIntentType.vision,
+      return GhostIntent(
+        type: GhostIntentType.vision,
         spoken: 'Observing your active screen display now, sir.',
         toolArg: command,
       );
@@ -432,8 +432,8 @@ class JarvisIntent {
         lower.startsWith('plan a trip') ||
         lower.startsWith('plan my travel') ||
         lower.contains('plan and book')) {
-      return JarvisIntent(
-        type: JarvisIntentType.multistep,
+      return GhostIntent(
+        type: GhostIntentType.multistep,
         spoken: 'Initiating multi-step executive planning sequence, sir.',
         toolArg: command,
       );
@@ -444,8 +444,8 @@ class JarvisIntent {
         lower.contains('headline') ||
         lower.contains('what happened today') ||
         lower.contains('breaking news')) {
-      return const JarvisIntent(
-        type: JarvisIntentType.news,
+      return const GhostIntent(
+        type: GhostIntentType.news,
         spoken: 'Accessing live breaking news channels, sir.',
       );
     }
@@ -458,29 +458,29 @@ class JarvisIntent {
 
     if (!isQuestion) {
       if (RegExp(r'\b(study mode|study protocol|study session|start studying)\b').hasMatch(lower)) {
-        return const JarvisIntent(
-          type: JarvisIntentType.workflow,
+        return const GhostIntent(
+          type: GhostIntentType.workflow,
           spoken: 'Initiating Study Protocol, sir.',
           toolArg: 'study',
         );
       }
       if (RegExp(r'\b(sleep mode|sleep protocol|night mode|night protocol|goodnight|bedtime|go to sleep)\b').hasMatch(lower)) {
-        return const JarvisIntent(
-          type: JarvisIntentType.workflow,
+        return const GhostIntent(
+          type: GhostIntentType.workflow,
           spoken: 'Activating Night Protocol, sir.',
           toolArg: 'night',
         );
       }
       if (RegExp(r'\b(work mode|work protocol|focus mode|focus protocol|deep work)\b').hasMatch(lower)) {
-        return const JarvisIntent(
-          type: JarvisIntentType.workflow,
+        return const GhostIntent(
+          type: GhostIntentType.workflow,
           spoken: 'Focus Protocol engaged, sir.',
           toolArg: 'work',
         );
       }
       if (RegExp(r'\b(cinema mode|cinema protocol|movie mode|theatre mode)\b').hasMatch(lower)) {
-        return const JarvisIntent(
-          type: JarvisIntentType.workflow,
+        return const GhostIntent(
+          type: GhostIntentType.workflow,
           spoken: 'Cinema Mode active, sir.',
           toolArg: 'cinema',
         );
@@ -489,8 +489,8 @@ class JarvisIntent {
 
     // Fast battery check
     if (lower.contains('battery') || lower.contains('charging')) {
-      return const JarvisIntent(
-        type: JarvisIntentType.battery,
+      return const GhostIntent(
+        type: GhostIntentType.battery,
         spoken: 'Checking battery status, sir.',
       );
     }
@@ -501,8 +501,8 @@ class JarvisIntent {
       if (lower.contains(' in ')) {
         city = lower.split(' in ').last.trim();
       }
-      return JarvisIntent(
-        type: JarvisIntentType.weather,
+      return GhostIntent(
+        type: GhostIntentType.weather,
         spoken: 'Accessing meteorological telemetry, sir.',
         toolArg: city,
       );
@@ -511,23 +511,23 @@ class JarvisIntent {
     // Fast date/time check
     if (RegExp(r'\b(what time is it|what time|current time|what is the time|what date|what day is it|today\x27s date)\b').hasMatch(lower) ||
         (lower == 'time' || lower == 'date')) {
-      return const JarvisIntent(
-        type: JarvisIntentType.datetime,
+      return const GhostIntent(
+        type: GhostIntentType.datetime,
         spoken: 'Checking temporal diagnostics, sir.',
       );
     }
 
     // Fast flashlight check
     if (lower.contains('flashlight on') || lower.contains('torch on')) {
-      return const JarvisIntent(
-        type: JarvisIntentType.torch,
+      return const GhostIntent(
+        type: GhostIntentType.torch,
         spoken: 'Engaging flashlight, sir.',
         toolArg: 'on',
       );
     }
     if (lower.contains('flashlight off') || lower.contains('torch off')) {
-      return const JarvisIntent(
-        type: JarvisIntentType.torch,
+      return const GhostIntent(
+        type: GhostIntentType.torch,
         spoken: 'Deactivating flashlight, sir.',
         toolArg: 'off',
       );
@@ -542,8 +542,8 @@ class JarvisIntent {
           .replaceFirst('search for ', '')
           .replaceFirst('tell me about ', '')
           .trim();
-      return JarvisIntent(
-        type: JarvisIntentType.webSearch,
+      return GhostIntent(
+        type: GhostIntentType.webSearch,
         spoken: 'Searching the live web for you now, sir.',
         toolArg: query.isNotEmpty ? query : command,
       );
@@ -552,8 +552,8 @@ class JarvisIntent {
     if (lower.contains('volume up') ||
         lower.contains('louder') ||
         lower.contains('increase volume')) {
-      return const JarvisIntent(
-        type: JarvisIntentType.system,
+      return const GhostIntent(
+        type: GhostIntentType.system,
         spoken: 'Increasing volume, sir.',
         systemCommand: 'volume_up',
       );
@@ -561,36 +561,36 @@ class JarvisIntent {
     if (lower.contains('volume down') ||
         lower.contains('quieter') ||
         lower.contains('lower volume')) {
-      return const JarvisIntent(
-        type: JarvisIntentType.system,
+      return const GhostIntent(
+        type: GhostIntentType.system,
         spoken: 'Lowering volume, sir.',
         systemCommand: 'volume_down',
       );
     }
     if (lower.contains('mute') || lower.contains('silence')) {
-      return const JarvisIntent(
-        type: JarvisIntentType.system,
+      return const GhostIntent(
+        type: GhostIntentType.system,
         spoken: 'Muting audio, sir.',
         systemCommand: 'mute',
       );
     }
     if (lower.contains('screenshot') || lower.contains('screen shot')) {
-      return const JarvisIntent(
-        type: JarvisIntentType.system,
+      return const GhostIntent(
+        type: GhostIntentType.system,
         spoken: 'Capturing screen now, sir.',
         systemCommand: 'screenshot',
       );
     }
     if (lower.contains('home screen') || lower == 'go home' || lower == 'home') {
-      return const JarvisIntent(
-        type: JarvisIntentType.system,
+      return const GhostIntent(
+        type: GhostIntentType.system,
         spoken: 'Navigating to home screen, sir.',
         systemCommand: 'home',
       );
     }
     if (lower == 'go back' || lower == 'back') {
-      return const JarvisIntent(
-        type: JarvisIntentType.system,
+      return const GhostIntent(
+        type: GhostIntentType.system,
         spoken: 'Going back, sir.',
         systemCommand: 'back',
       );
@@ -603,14 +603,14 @@ class JarvisIntent {
         lower.startsWith('install ') ||
         lower.startsWith('download ') ||
         lower.startsWith('search ')) {
-      return JarvisIntent(
-        type: JarvisIntentType.action,
+      return GhostIntent(
+        type: GhostIntentType.action,
         spoken: 'Right away, sir. Executing command.',
         actionGoal: command,
       );
     }
-    return const JarvisIntent(
-      type: JarvisIntentType.chat,
+    return const GhostIntent(
+      type: GhostIntentType.chat,
       spoken: '',
     );
   }
@@ -899,7 +899,7 @@ You cannot directly tap the screen in this mode. If the user asks you to perform
   }
 
   /// Evaluates and classifies a user command in GHOST mode.
-  Future<JarvisIntent> interpretJarvisCommand({
+  Future<GhostIntent> interpretGhostCommand({
     required String speech,
     List<Map<String, String>> history = const [],
   }) async {
@@ -984,151 +984,151 @@ Respond with ONLY a single JSON object:
               decoded['spoken']?.toString() ?? 'At your service, sir.';
           final toolArg = decoded['tool_arg']?.toString();
 
-          JarvisIntentType type;
+          GhostIntentType type;
           switch (typeStr) {
             case 'routine':
-              type = JarvisIntentType.routine;
+              type = GhostIntentType.routine;
               break;
             case 'finance':
             case 'crypto':
             case 'stock':
-              type = JarvisIntentType.finance;
+              type = GhostIntentType.finance;
               break;
             case 'sports':
-              type = JarvisIntentType.sports;
+              type = GhostIntentType.sports;
               break;
             case 'todo':
             case 'task':
-              type = JarvisIntentType.todo;
+              type = GhostIntentType.todo;
               break;
             case 'notes':
             case 'note':
             case 'knowledge':
-              type = JarvisIntentType.notes;
+              type = GhostIntentType.notes;
               break;
             case 'calendar':
             case 'reminder':
             case 'schedule':
-              type = JarvisIntentType.calendar;
+              type = GhostIntentType.calendar;
               break;
             case 'email':
-              type = JarvisIntentType.email;
+              type = GhostIntentType.email;
               break;
             case 'message':
             case 'sms':
             case 'whatsapp':
-              type = JarvisIntentType.message;
+              type = GhostIntentType.message;
               break;
             case 'vision':
             case 'screen':
-              type = JarvisIntentType.vision;
+              type = GhostIntentType.vision;
               break;
             case 'multistep':
             case 'plan':
-              type = JarvisIntentType.multistep;
+              type = GhostIntentType.multistep;
               break;
             case 'smart_home':
             case 'smarthome':
             case 'iot':
-              type = JarvisIntentType.smartHome;
+              type = GhostIntentType.smartHome;
               break;
             case 'commute':
             case 'traffic':
-              type = JarvisIntentType.commute;
+              type = GhostIntentType.commute;
               break;
             case 'macro':
             case 'record':
-              type = JarvisIntentType.macro;
+              type = GhostIntentType.macro;
               break;
             case 'news':
             case 'breaking_news':
-              type = JarvisIntentType.news;
+              type = GhostIntentType.news;
               break;
             case 'workflow':
             case 'mode':
             case 'protocol':
-              type = JarvisIntentType.workflow;
+              type = GhostIntentType.workflow;
               break;
             case 'web_search':
             case 'search':
-              type = JarvisIntentType.webSearch;
+              type = GhostIntentType.webSearch;
               break;
             case 'weather':
-              type = JarvisIntentType.weather;
+              type = GhostIntentType.weather;
               break;
             case 'battery':
-              type = JarvisIntentType.battery;
+              type = GhostIntentType.battery;
               break;
             case 'datetime':
             case 'time':
-              type = JarvisIntentType.datetime;
+              type = GhostIntentType.datetime;
               break;
             case 'torch':
             case 'flashlight':
-              type = JarvisIntentType.torch;
+              type = GhostIntentType.torch;
               break;
             case 'air_gestures':
             case 'air_gesture':
-              type = JarvisIntentType.airGestures;
+              type = GhostIntentType.airGestures;
               break;
             case 'charging_telemetry':
             case 'arc_reactor':
-              type = JarvisIntentType.chargingTelemetry;
+              type = GhostIntentType.chargingTelemetry;
               break;
             case 'polyglot_diplomat':
             case 'translator':
             case 'polyglot':
-              type = JarvisIntentType.polyglotDiplomat;
+              type = GhostIntentType.polyglotDiplomat;
               break;
             case 'code_black':
             case 'lockout':
-              type = JarvisIntentType.codeBlack;
+              type = GhostIntentType.codeBlack;
               break;
             case 'floating_copilot':
             case 'copilot':
-              type = JarvisIntentType.floatingCopilot;
+              type = GhostIntentType.floatingCopilot;
               break;
             case 'airspace_radar':
             case 'airspace':
             case 'radar':
-              type = JarvisIntentType.airspaceRadar;
+              type = GhostIntentType.airspaceRadar;
               break;
             case 'multi_task_dump':
             case 'brain_dump':
             case 'decouple':
-              type = JarvisIntentType.multiTaskDump;
+              type = GhostIntentType.multiTaskDump;
               break;
             case 'optical_solver':
             case 'solver':
-              type = JarvisIntentType.opticalSolver;
+              type = GhostIntentType.opticalSolver;
               break;
             case 'network_audit':
             case 'network':
             case 'wifi_scan':
-              type = JarvisIntentType.networkAudit;
+              type = GhostIntentType.networkAudit;
               break;
             case 'action':
-              type = JarvisIntentType.action;
+              type = GhostIntentType.action;
               break;
             case 'system':
-              type = JarvisIntentType.system;
+              type = GhostIntentType.system;
               break;
             default:
-              type = JarvisIntentType.chat;
+              type = GhostIntentType.chat;
           }
 
-          return JarvisIntent(
+          return GhostIntent(
             type: type,
             spoken: spoken,
-            actionGoal: type == JarvisIntentType.action ? (toolArg ?? speech) : null,
-            systemCommand: type == JarvisIntentType.system ? toolArg : null,
+            actionGoal: type == GhostIntentType.action ? (toolArg ?? speech) : null,
+            systemCommand: type == GhostIntentType.system ? toolArg : null,
             toolArg: toolArg,
           );
         }
       }
     } catch (_) {}
 
-    return JarvisIntent.fallback(speech);
+    return GhostIntent.fallback(speech);
   }
 
   /// Synthesizes a polished Ghost voice response given the user's question
@@ -1219,7 +1219,7 @@ Analyze the provided visual image with exceptional detail and precision.
     }
   }
 
-  /// Summarizes the current screen or web article for the J.A.R.V.I.S. Floating HUD.
+  /// Summarizes the current screen or web article for the Ghost Floating HUD.
   /// Produces a crisp, articulate 2-3 sentence executive briefing.
   Future<String> summarizeScreenContent(String screenText) async {
     final settings = SettingsService.instance;

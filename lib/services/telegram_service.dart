@@ -158,7 +158,7 @@ class TelegramService extends ChangeNotifier {
       final request = http.MultipartRequest(
           'POST', Uri.parse('$_api/sendPhoto'))
         ..fields['chat_id'] = chatId
-        ..fields['caption'] = caption ?? '📸 J.A.R.V.I.S. Photo Telemetry'
+        ..fields['caption'] = caption ?? '📸 Ghost Photo Telemetry'
         ..files.add(http.MultipartFile.fromBytes(
             'photo', bytes,
             filename: 'snapshot.jpg'));

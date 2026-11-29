@@ -7,7 +7,7 @@ import '../../services/hologram_image_service.dart';
 import '../../services/settings_service.dart';
 import '../../services/telegram_service.dart';
 import '../../widgets/glass_widgets.dart';
-import 'jarvis_settings_screen.dart';
+import 'ghost_settings_screen.dart';
 import 'permissions_screen.dart';
 
 /// Next-Generation Liquid Glass Settings Screen.
@@ -259,7 +259,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: 'Autonomous GHOST Core',
                   color: const Color(0xFF4DFF88),
                 ),
-                _jarvisCard(),
+                _ghostCard(),
                 const SizedBox(height: 22),
 
                 _sectionHeader(
@@ -584,12 +584,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Widget _jarvisCard() {
+  Widget _ghostCard() {
     final theme = Theme.of(context);
-    final isAlwaysOn = _settings.jarvisAlwaysOn;
+    final isAlwaysOn = _settings.ghostAlwaysOn;
     final persona = PersonalityService.instance.archetype.name.toUpperCase();
-    final voice = _settings.jarvisNeuralVoice.split('-').length > 2
-        ? _settings.jarvisNeuralVoice.split('-')[2].replaceAll('Neural', '')
+    final voice = _settings.ghostNeuralVoice.split('-').length > 2
+        ? _settings.ghostNeuralVoice.split('-')[2].replaceAll('Neural', '')
         : 'Ryan';
 
     return GlassCard(
@@ -601,7 +601,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         onTap: () {
           Navigator.of(context)
               .push(
-                MaterialPageRoute(builder: (_) => const JarvisSettingsScreen()),
+                MaterialPageRoute(builder: (_) => const GhostSettingsScreen()),
               )
               .then((_) => setState(() {}));
         },
@@ -642,7 +642,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Row(
                           children: [
                             const Text(
-                              'J.A.R.V.I.S.',
+                              'Ghost',
                               style: TextStyle(
                                 fontSize: 16.5,
                                 fontWeight: FontWeight.w900,

@@ -96,7 +96,7 @@ class VoiceService {
   }
 
   Future<void> initTts({String? voiceProfile}) async {
-    final profile = voiceProfile ?? SettingsService.instance.jarvisVoice;
+    final profile = voiceProfile ?? SettingsService.instance.ghostVoice;
     try {
       switch (profile) {
         case 'friday':
@@ -251,7 +251,7 @@ class VoiceService {
         .replaceAll(RegExp(r'J\.A\.R\.V\.I\.S\.?', caseSensitive: false), 'Ghost')
         .replaceAll(RegExp(r'\bJ\.A\.R\.V\.I\.S\b', caseSensitive: false), 'Ghost')
         .replaceAll(RegExp(r'J\s*\.\s*A\s*\.\s*R\s*\.\s*V\s*\.\s*I\s*\.\s*S\.?', caseSensitive: false), 'Ghost')
-        .replaceAll(RegExp(r'\bJARVIS\b'), 'Ghost')
+        .replaceAll(RegExp(r'\bGHOST\b'), 'Ghost')
         .replaceAll('*', '')
         .replaceAll('#', '')
         .replaceAll('`', '')

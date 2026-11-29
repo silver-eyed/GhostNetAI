@@ -58,7 +58,7 @@ class CalendarReminderService extends ChangeNotifier {
   CalendarReminderService._();
   static final CalendarReminderService instance = CalendarReminderService._();
 
-  static const _storageKey = 'jarvis_calendar_items_v1';
+  static const _storageKey = 'ghost_calendar_items_v1';
   final FlutterLocalNotificationsPlugin _notifications =
       FlutterLocalNotificationsPlugin();
 

@@ -12,7 +12,7 @@ import 'package:private_agent/services/finance_tracking_service.dart';
 import 'package:private_agent/services/form_filling_service.dart';
 import 'package:private_agent/services/hermes_evolution_service.dart';
 import 'package:private_agent/services/inbox_service.dart';
-import 'package:private_agent/services/jarvis_service.dart';
+import 'package:private_agent/services/ghost_service.dart';
 import 'package:private_agent/services/macro_recorder_service.dart';
 import 'package:private_agent/services/message_drafting_service.dart';
 import 'package:private_agent/services/notes_knowledge_service.dart';
@@ -82,13 +82,13 @@ void main() {
       final personality = PersonalityService.instance;
       await personality.init();
 
-      await personality.setArchetype(PersonalityArchetype.jarvis);
+      await personality.setArchetype(PersonalityArchetype.ghost);
       await personality.setFormality(FormalityLevel.formal);
       await personality.setHumor(HumorLevel.subtle);
 
-      final jarvisPrompt = personality.buildPersonaPrompt('Please help me quickly');
-      expect(jarvisPrompt, contains('ARCHETYPE: You are Jarvis'));
-      expect(jarvisPrompt, contains('FORMALITY'));
+      final ghostPrompt = personality.buildPersonaPrompt('Please help me quickly');
+      expect(ghostPrompt, contains('ARCHETYPE: You are Ghost'));
+      expect(ghostPrompt, contains('FORMALITY'));
 
       // Emotional state detection
       final urgentEmotion = personality.detectEmotion('Please hurry, this is an emergency ASAP!');
@@ -115,7 +115,7 @@ void main() {
         title: 'Team Architecture Sync',
         dateTime: DateTime(now.year, now.month, now.day, now.hour, now.minute),
         isReminder: false,
-        description: 'Discuss Jarvis neural integration',
+        description: 'Discuss Ghost neural integration',
       );
 
       expect(calendar.items.any((i) => i.id == item.id), isTrue);
@@ -330,73 +330,73 @@ void main() {
     });
 
     test('Hands-Free Voice Confirmation: Affirmative response classification', () {
-      expect(JarvisService.isAffirmativeResponse('yes'), isTrue);
-      expect(JarvisService.isAffirmativeResponse('yeah please'), isTrue);
-      expect(JarvisService.isAffirmativeResponse('sure'), isTrue);
-      expect(JarvisService.isAffirmativeResponse('turn it on'), isTrue);
-      expect(JarvisService.isAffirmativeResponse('do it'), isTrue);
-      expect(JarvisService.isAffirmativeResponse('engage'), isTrue);
-      expect(JarvisService.isAffirmativeResponse('activate'), isTrue);
-      expect(JarvisService.isAffirmativeResponse('ok go ahead'), isTrue);
-      expect(JarvisService.isAffirmativeResponse('sounds good'), isTrue);
+      expect(GhostService.isAffirmativeResponse('yes'), isTrue);
+      expect(GhostService.isAffirmativeResponse('yeah please'), isTrue);
+      expect(GhostService.isAffirmativeResponse('sure'), isTrue);
+      expect(GhostService.isAffirmativeResponse('turn it on'), isTrue);
+      expect(GhostService.isAffirmativeResponse('do it'), isTrue);
+      expect(GhostService.isAffirmativeResponse('engage'), isTrue);
+      expect(GhostService.isAffirmativeResponse('activate'), isTrue);
+      expect(GhostService.isAffirmativeResponse('ok go ahead'), isTrue);
+      expect(GhostService.isAffirmativeResponse('sounds good'), isTrue);
     });
 
     test('Hands-Free Voice Confirmation: Negative response classification', () {
-      expect(JarvisService.isNegativeResponse('no'), isTrue);
-      expect(JarvisService.isNegativeResponse('nope'), isTrue);
-      expect(JarvisService.isNegativeResponse('not now'), isTrue);
-      expect(JarvisService.isNegativeResponse('cancel'), isTrue);
-      expect(JarvisService.isNegativeResponse('never mind'), isTrue);
-      expect(JarvisService.isNegativeResponse('later'), isTrue);
-      expect(JarvisService.isNegativeResponse('dismiss'), isTrue);
-      expect(JarvisService.isNegativeResponse('leave it'), isTrue);
+      expect(GhostService.isNegativeResponse('no'), isTrue);
+      expect(GhostService.isNegativeResponse('nope'), isTrue);
+      expect(GhostService.isNegativeResponse('not now'), isTrue);
+      expect(GhostService.isNegativeResponse('cancel'), isTrue);
+      expect(GhostService.isNegativeResponse('never mind'), isTrue);
+      expect(GhostService.isNegativeResponse('later'), isTrue);
+      expect(GhostService.isNegativeResponse('dismiss'), isTrue);
+      expect(GhostService.isNegativeResponse('leave it'), isTrue);
     });
   });
 
   group('Desk Mode: Wake Word Gating & Ambient Chatter Rejection', () {
     test('Rejects ambient conversations between friends sitting near desk', () {
-      expect(JarvisService.extractWakeCommand('Hey man did you see the match yesterday'), isNull);
-      expect(JarvisService.extractWakeCommand('Bro what are we having for lunch'), isNull);
-      expect(JarvisService.extractWakeCommand('I searched that on google earlier'), isNull);
-      expect(JarvisService.extractWakeCommand('Pass me that jar, visitor is here'), isNull);
-      expect(JarvisService.extractWakeCommand('What are today to new headlines'), isNull);
+      expect(GhostService.extractWakeCommand('Hey man did you see the match yesterday'), isNull);
+      expect(GhostService.extractWakeCommand('Bro what are we having for lunch'), isNull);
+      expect(GhostService.extractWakeCommand('I searched that on google earlier'), isNull);
+      expect(GhostService.extractWakeCommand('Pass me that jar, visitor is here'), isNull);
+      expect(GhostService.extractWakeCommand('What are today to new headlines'), isNull);
     });
 
-    test('Accurately detects Jarvis wake phrases and extracts user commands', () {
-      // User says: "Hey Jarvis what are today to new headlines"
+    test('Accurately detects Ghost wake phrases and extracts user commands', () {
+      // User says: "Hey Ghost what are today to new headlines"
       expect(
-        JarvisService.extractWakeCommand('Hey Jarvis, what are today to new headlines'),
+        GhostService.extractWakeCommand('Hey Ghost, what are today to new headlines'),
         'what are today to new headlines',
       );
       expect(
-        JarvisService.extractWakeCommand('jarvis what are today to new headlines'),
+        GhostService.extractWakeCommand('ghost what are today to new headlines'),
         'what are today to new headlines',
       );
       expect(
-        JarvisService.extractWakeCommand('Hello Jarvis what are today to new headlines?'),
+        GhostService.extractWakeCommand('Hello Ghost what are today to new headlines?'),
         'what are today to new headlines',
       );
       expect(
-        JarvisService.extractWakeCommand('what are today to new headlines, Jarvis?'),
+        GhostService.extractWakeCommand('what are today to new headlines, Ghost?'),
         'what are today to new headlines',
       );
     });
 
     test('Recognizes stand-alone wake greetings', () {
-      expect(JarvisService.extractWakeCommand('Hey Jarvis'), '');
-      expect(JarvisService.extractWakeCommand('Hey, Jarvis'), '');
-      expect(JarvisService.extractWakeCommand('Jarvis!'), '');
-      expect(JarvisService.extractWakeCommand('Hello Jarvis'), '');
-      expect(JarvisService.extractWakeCommand('Hello, Jarvis!'), '');
-      expect(JarvisService.extractWakeCommand('Ok Jarvis'), '');
-      expect(JarvisService.extractWakeCommand('Hi Jarvis'), '');
-      expect(JarvisService.extractWakeCommand('Hey Javis'), '');
-      expect(JarvisService.extractWakeCommand('Wake up Jarvis'), '');
-      expect(JarvisService.extractWakeCommand('Jarvis wake up'), '');
-      expect(JarvisService.extractWakeCommand('Hey service'), '');
-      expect(JarvisService.extractWakeCommand('Hey Travis'), '');
-      expect(JarvisService.extractWakeCommand('Hey Davis'), '');
-      expect(JarvisService.extractWakeCommand('Hey Davies'), '');
+      expect(GhostService.extractWakeCommand('Hey Ghost'), '');
+      expect(GhostService.extractWakeCommand('Hey, Ghost'), '');
+      expect(GhostService.extractWakeCommand('Ghost!'), '');
+      expect(GhostService.extractWakeCommand('Hello Ghost'), '');
+      expect(GhostService.extractWakeCommand('Hello, Ghost!'), '');
+      expect(GhostService.extractWakeCommand('Ok Ghost'), '');
+      expect(GhostService.extractWakeCommand('Hi Ghost'), '');
+      expect(GhostService.extractWakeCommand('Hey Ghost'), '');
+      expect(GhostService.extractWakeCommand('Wake up Ghost'), '');
+      expect(GhostService.extractWakeCommand('Ghost wake up'), '');
+      expect(GhostService.extractWakeCommand('Hey service'), '');
+      expect(GhostService.extractWakeCommand('Hey Travis'), '');
+      expect(GhostService.extractWakeCommand('Hey Davis'), '');
+      expect(GhostService.extractWakeCommand('Hey Davies'), '');
     });
   });
 
@@ -406,7 +406,7 @@ void main() {
       await hermes.resetAll();
 
       expect(hermes.soulMd, contains('SOUL.md'));
-      expect(hermes.soulMd, contains('J.A.R.V.I.S.'));
+      expect(hermes.soulMd, contains('Ghost'));
       expect(hermes.userMd, contains('USER.md'));
       expect(hermes.userMd, contains('Operator Profile'));
       expect(hermes.agentMd, contains('AGENT.md'));
@@ -438,7 +438,7 @@ void main() {
 
       // Test reset soul
       await hermes.resetSoul();
-      expect(hermes.soulMd, contains('J.A.R.V.I.S. Core Identity'));
+      expect(hermes.soulMd, contains('Ghost Core Identity'));
 
       // Clean up
       await hermes.resetAll();
@@ -482,7 +482,7 @@ void main() {
   });
 
   group('New Advanced Capabilities: Vision, Macro Recorder, Smart Home, Commute', () {
-    test('Jarvis Eye Optical Perception synthesizes visual feedback', () async {
+    test('Ghost Eye Optical Perception synthesizes visual feedback', () async {
       final vision = VisionPerceptionService.instance;
       final mockResult = VisionAnalysisResult(
         description: 'Optical analysis: Printed circuit board with dual LM358 operational amplifiers.',
@@ -567,24 +567,24 @@ void main() {
     });
 
     test('AiService accurately routes new intents via fallback', () {
-      final eyeIntent = JarvisIntent.fallback('Jarvis look at this component');
-      expect(eyeIntent.type, JarvisIntentType.vision);
+      final eyeIntent = GhostIntent.fallback('Ghost look at this component');
+      expect(eyeIntent.type, GhostIntentType.vision);
 
-      final macroIntent = JarvisIntent.fallback('record macro Order Starbucks');
-      expect(macroIntent.type, JarvisIntentType.macro);
+      final macroIntent = GhostIntent.fallback('record macro Order Starbucks');
+      expect(macroIntent.type, GhostIntentType.macro);
 
-      final smartHomeIntent = JarvisIntent.fallback('turn on the living room light');
-      expect(smartHomeIntent.type, JarvisIntentType.smartHome);
+      final smartHomeIntent = GhostIntent.fallback('turn on the living room light');
+      expect(smartHomeIntent.type, GhostIntentType.smartHome);
 
-      final commuteIntent = JarvisIntent.fallback('how is traffic to work today');
-      expect(commuteIntent.type, JarvisIntentType.commute);
+      final commuteIntent = GhostIntent.fallback('how is traffic to work today');
+      expect(commuteIntent.type, GhostIntentType.commute);
 
-      final installIntent = JarvisIntent.fallback('install instagram');
-      expect(installIntent.type, JarvisIntentType.action);
+      final installIntent = GhostIntent.fallback('install instagram');
+      expect(installIntent.type, GhostIntentType.action);
       expect(installIntent.actionGoal, 'install instagram');
 
-      final downloadIntent = JarvisIntent.fallback('download whatsapp');
-      expect(downloadIntent.type, JarvisIntentType.action);
+      final downloadIntent = GhostIntent.fallback('download whatsapp');
+      expect(downloadIntent.type, GhostIntentType.action);
     });
 
     test('TaskStep.tryParse handles action aliases, JSON formats, and natural language outputs', () {
@@ -792,7 +792,7 @@ void main() {
       expect(wf.findMatch('explain quantum computing'), isNull);
 
       // Verify legitimate workflow commands still work
-      final study = wf.findMatch('Jarvis activate study mode');
+      final study = wf.findMatch('Ghost activate study mode');
       expect(study, isNotNull);
       expect(study!.id, 'study');
 
@@ -811,14 +811,14 @@ void main() {
       expect(generalAck.isNotEmpty, true);
     });
 
-    test('JarvisIntent fallback treats questions as webSearch or chat rather than workflows', () {
-      final intent = JarvisIntent.fallback('what is machine learning');
-      expect(intent.type, anyOf(JarvisIntentType.webSearch, JarvisIntentType.chat));
-      expect(intent.type, isNot(JarvisIntentType.workflow));
+    test('GhostIntent fallback treats questions as webSearch or chat rather than workflows', () {
+      final intent = GhostIntent.fallback('what is machine learning');
+      expect(intent.type, anyOf(GhostIntentType.webSearch, GhostIntentType.chat));
+      expect(intent.type, isNot(GhostIntentType.workflow));
 
-      final chatIntent = JarvisIntent.fallback('tell me a creative bedtime story about space');
-      expect(chatIntent.type, JarvisIntentType.chat);
-      expect(chatIntent.type, isNot(JarvisIntentType.workflow));
+      final chatIntent = GhostIntent.fallback('tell me a creative bedtime story about space');
+      expect(chatIntent.type, GhostIntentType.chat);
+      expect(chatIntent.type, isNot(GhostIntentType.workflow));
     });
   });
 
@@ -876,7 +876,7 @@ void main() {
       expect(black.isArmed, isFalse);
 
       await black.arm();
-      expect(black.checkVoiceDisarm('stand down jarvis'), isTrue);
+      expect(black.checkVoiceDisarm('stand down ghost'), isTrue);
       expect(black.isArmed, isFalse);
     });
 
@@ -964,19 +964,19 @@ void main() {
       expect(report.vulnerabilities.first, contains('RTSP Video feed'));
     });
 
-    test('9. JarvisIntent.fallback routes all 9 superpowers to correct intents', () {
-      expect(JarvisIntent.fallback('activate air gestures').type, JarvisIntentType.airGestures);
-      expect(JarvisIntent.fallback('charging telemetry').type, JarvisIntentType.chargingTelemetry);
-      expect(JarvisIntent.fallback('activate polyglot diplomat').type, JarvisIntentType.polyglotDiplomat);
-      expect(JarvisIntent.fallback('activate code black').type, JarvisIntentType.codeBlack);
-      expect(JarvisIntent.fallback('activate floating copilot').type, JarvisIntentType.floatingCopilot);
-      expect(JarvisIntent.fallback('what is flying above me').type, JarvisIntentType.airspaceRadar);
+    test('9. GhostIntent.fallback routes all 9 superpowers to correct intents', () {
+      expect(GhostIntent.fallback('activate air gestures').type, GhostIntentType.airGestures);
+      expect(GhostIntent.fallback('charging telemetry').type, GhostIntentType.chargingTelemetry);
+      expect(GhostIntent.fallback('activate polyglot diplomat').type, GhostIntentType.polyglotDiplomat);
+      expect(GhostIntent.fallback('activate code black').type, GhostIntentType.codeBlack);
+      expect(GhostIntent.fallback('activate floating copilot').type, GhostIntentType.floatingCopilot);
+      expect(GhostIntent.fallback('what is flying above me').type, GhostIntentType.airspaceRadar);
       expect(
-        JarvisIntent.fallback('remind me to call Bob at 5pm and draft a message to Alice').type,
-        JarvisIntentType.multiTaskDump,
+        GhostIntent.fallback('remind me to call Bob at 5pm and draft a message to Alice').type,
+        GhostIntentType.multiTaskDump,
       );
-      expect(JarvisIntent.fallback('Jarvis, solve this equation').type, JarvisIntentType.opticalSolver);
-      expect(JarvisIntent.fallback('audit my network').type, JarvisIntentType.networkAudit);
+      expect(GhostIntent.fallback('Ghost, solve this equation').type, GhostIntentType.opticalSolver);
+      expect(GhostIntent.fallback('audit my network').type, GhostIntentType.networkAudit);
     });
 
     test('10. OpticalSolverService classifies domains and provides structured solutions', () {
@@ -987,20 +987,20 @@ void main() {
       solver.activeMode = OpticalSolveMode.auto;
     });
 
-    test('11. Jarvis visual screen style can switch between Arc Reactor and Jarvis suit', () async {
+    test('11. Ghost visual screen style can switch between Arc Reactor and Ghost suit', () async {
       final settings = SettingsService.instance;
       await settings.init();
 
       // Default should be arcReactor
-      expect(settings.jarvisScreenStyle, JarvisScreenStyle.arcReactor);
+      expect(settings.ghostScreenStyle, GhostScreenStyle.arcReactor);
 
-      // Switch to jarvis suit hologram
-      await settings.setJarvisScreenStyle(JarvisScreenStyle.jarvis);
-      expect(settings.jarvisScreenStyle, JarvisScreenStyle.jarvis);
+      // Switch to ghost suit hologram
+      await settings.setGhostScreenStyle(GhostScreenStyle.ghost);
+      expect(settings.ghostScreenStyle, GhostScreenStyle.ghost);
 
       // Switch back to arcReactor
-      await settings.setJarvisScreenStyle(JarvisScreenStyle.arcReactor);
-      expect(settings.jarvisScreenStyle, JarvisScreenStyle.arcReactor);
+      await settings.setGhostScreenStyle(GhostScreenStyle.arcReactor);
+      expect(settings.ghostScreenStyle, GhostScreenStyle.arcReactor);
     });
   });
 }

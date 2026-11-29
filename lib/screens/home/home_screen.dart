@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../models/task_history_entry.dart';
 import '../../services/calendar_reminder_service.dart';
-import '../../services/jarvis_service.dart';
+import '../../services/ghost_service.dart';
 import '../../services/notes_knowledge_service.dart';
 import '../../services/proactive_agent_service.dart';
 import '../../services/screen_automation_service.dart' hide Size;
@@ -17,7 +17,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/brain_dump_dialog.dart';
 import '../../widgets/chat_bubble.dart';
 import '../../widgets/glass_widgets.dart';
-import '../../widgets/jarvis_hud_widget.dart';
+import '../../widgets/ghost_hud_widget.dart';
 import '../../widgets/liquid_glass_mode_switcher.dart';
 import '../../widgets/status_chip.dart';
 import '../sessions/session_detail_screen.dart';
@@ -54,22 +54,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _mode = SettingsService.instance.appMode;
 
     // Connect Google Assistant style wake-word trigger to auto-switch into GHOST HUD
-    JarvisService.instance.onWakeWordTriggered = () {
+    GhostService.instance.onWakeWordTriggered = () {
       if (mounted && _mode != AppMode.ghost) {
         setState(() => _mode = AppMode.ghost);
         SettingsService.instance.setAppMode(AppMode.ghost);
-        JarvisService.instance.speakGreeting(force: true);
+        GhostService.instance.speakGreeting(force: true);
       }
     };
 
     if (_mode == AppMode.ghost) {
-      JarvisService.instance.onEnterJarvisMode();
+      GhostService.instance.onEnterGhostMode();
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        JarvisService.instance.speakGreeting();
+        GhostService.instance.speakGreeting();
       });
     }
-    if (SettingsService.instance.jarvisAlwaysOn) {
-      JarvisService.instance.ensureAlwaysOnRunning();
+    if (SettingsService.instance.ghostAlwaysOn) {
+      GhostService.instance.ensureAlwaysOnRunning();
     }
     _voice.listeningNotifier.addListener(_onVoiceListeningChanged);
     ProactiveAgentService.instance.addListener(_onProactiveUpdate);
@@ -87,9 +87,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void dispose() {
     _voice.listeningNotifier.removeListener(_onVoiceListeningChanged);
     ProactiveAgentService.instance.removeListener(_onProactiveUpdate);
-    JarvisService.instance.onWakeWordTriggered = null;
-    if (!SettingsService.instance.jarvisAlwaysOn) {
-      JarvisService.instance.onExitJarvisMode();
+    GhostService.instance.onWakeWordTriggered = null;
+    if (!SettingsService.instance.ghostAlwaysOn) {
+      GhostService.instance.onExitGhostMode();
     }
     WidgetsBinding.instance.removeObserver(this);
     _executor.removeListener(_onExecutorUpdate);
@@ -144,7 +144,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     } else if (_mode == AppMode.chat) {
       _executor.sendChatMessage(goal);
     } else {
-      JarvisService.instance.processCommand(goal);
+      GhostService.instance.processCommand(goal);
     }
   }
 
@@ -210,22 +210,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isJarvis = _mode == AppMode.ghost;
+    final isGhost = _mode == AppMode.ghost;
 
     return LiquidGlassScaffold(
-      isJarvis: isJarvis,
+      isGhost: isGhost,
       drawer: _sessionsDrawer(theme),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         iconTheme:
-            isJarvis ? const IconThemeData(color: Color(0xFF4DFF88)) : null,
+            isGhost ? const IconThemeData(color: Color(0xFF4DFF88)) : null,
         title: Row(
           children: [
             Text(
-              isJarvis ? 'GHOST' : 'Ghost',
-              style: isJarvis
+              isGhost ? 'GHOST' : 'Ghost',
+              style: isGhost
                   ? const TextStyle(
                       color: Color(0xFF4DFF88),
                       fontWeight: FontWeight.w900,
@@ -249,13 +249,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             onPressed: _toggleOverlay,
             icon: Icon(
               _overlayActive ? Icons.bubble_chart : Icons.bubble_chart_outlined,
-              color: isJarvis ? const Color(0xFF4DFF88) : null,
+              color: isGhost ? const Color(0xFF4DFF88) : null,
             ),
           ),
           IconButton(
             tooltip: 'Settings',
             icon: Icon(Icons.settings_outlined,
-                color: isJarvis ? const Color(0xFF4DFF88) : null),
+                color: isGhost ? const Color(0xFF4DFF88) : null),
             onPressed: () => Navigator.of(
               context,
             ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
@@ -273,7 +273,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             _agentProactiveBanner(theme),
           Expanded(
             child: _mode == AppMode.ghost
-                ? const JarvisHudWidget()
+                ? const GhostHudWidget()
                 : Column(
                     children: [
                       if (_executor.isBusy) _activeTaskBar(theme),
@@ -852,9 +852,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         setState(() => _mode = mode);
         SettingsService.instance.setAppMode(mode);
         if (mode == AppMode.ghost) {
-          JarvisService.instance.speakGreeting(force: true);
+          GhostService.instance.speakGreeting(force: true);
         } else if (previousMode == AppMode.ghost) {
-          JarvisService.instance.onExitJarvisMode();
+          GhostService.instance.onExitGhostMode();
         }
       },
     );

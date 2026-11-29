@@ -39,18 +39,18 @@ class _OverlayAppState extends State<OverlayApp>
   bool _expanded = false;
 
   // GHOST Real-Time Phase State
-  String _jarvisPhase = 'idle'; // 'idle', 'listening', 'thinking', 'speaking', 'executing'
-  String _jarvisStatus = 'STANDBY // SAY "HEY GHOST"';
+  String _ghostPhase = 'idle'; // 'idle', 'listening', 'thinking', 'speaking', 'executing'
+  String _ghostStatus = 'STANDBY // SAY "HEY GHOST"';
   String? _screenSummary;
   String _summaryTitle = 'Screen Article Summary';
 
   bool get _busy =>
-      _jarvisPhase == 'thinking' ||
-      _jarvisPhase == 'speaking' ||
-      _jarvisPhase == 'executing';
+      _ghostPhase == 'thinking' ||
+      _ghostPhase == 'speaking' ||
+      _ghostPhase == 'executing';
 
   Color get _currentColor {
-    if (_jarvisPhase == 'listening') {
+    if (_ghostPhase == 'listening') {
       return const Color(0xFF00E676); // Emerald Green (Listening)
     }
     if (_busy) {
@@ -85,10 +85,10 @@ class _OverlayAppState extends State<OverlayApp>
       if (decoded is! Map) return;
 
       final type = decoded['type'];
-      if (type == 'jarvis_state') {
+      if (type == 'ghost_state') {
         setState(() {
-          _jarvisPhase = decoded['phase']?.toString() ?? _jarvisPhase;
-          _jarvisStatus = decoded['status']?.toString() ?? _jarvisStatus;
+          _ghostPhase = decoded['phase']?.toString() ?? _ghostPhase;
+          _ghostStatus = decoded['status']?.toString() ?? _ghostStatus;
         });
       } else if (type == 'screen_summary') {
         setState(() {
@@ -140,7 +140,7 @@ class _OverlayAppState extends State<OverlayApp>
 
   Widget _buildBubble() {
     final color = _currentColor;
-    final isListening = _jarvisPhase == 'listening';
+    final isListening = _ghostPhase == 'listening';
     final isComputing = _busy;
 
     return Center(
@@ -268,7 +268,7 @@ class _OverlayAppState extends State<OverlayApp>
           child: Row(
             children: [
               const Text(
-                'J.A.R.V.I.S.',
+                'Ghost',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 13,
@@ -285,7 +285,7 @@ class _OverlayAppState extends State<OverlayApp>
                   border: Border.all(color: color.withValues(alpha: 0.5), width: 0.8),
                 ),
                 child: Text(
-                  _jarvisPhase.toUpperCase(),
+                  _ghostPhase.toUpperCase(),
                   style: TextStyle(color: color, fontSize: 8.5, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -374,7 +374,7 @@ class _OverlayAppState extends State<OverlayApp>
                   label: const Text('Read Aloud', style: TextStyle(fontSize: 11)),
                   onPressed: () {
                     if (_screenSummary != null) {
-                      _sendCommand({'command': 'jarvis_command', 'goal': 'speak ${_screenSummary!}'});
+                      _sendCommand({'command': 'ghost_command', 'goal': 'speak ${_screenSummary!}'});
                     }
                   },
                 ),

@@ -177,7 +177,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return _pageShell(
       theme,
       icon: Icons.shield_outlined,
-      title: 'Meet J.A.R.V.I.S.',
+      title: 'Meet Ghost',
       subtitle: 'Your next-generation Stark autonomous AI companion & phone co-pilot. '
           'Voice-first intelligence, mid-air air gestures, live charging telemetry, '
           'and autonomous device automation.',

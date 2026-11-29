@@ -8,8 +8,8 @@ import 'ai_service.dart';
 import 'calendar_reminder_service.dart';
 import 'commute_traffic_service.dart';
 import 'conversational_memory_service.dart';
-import 'jarvis_service.dart';
-import 'jarvis_tools_service.dart';
+import 'ghost_service.dart';
+import 'ghost_tools_service.dart';
 import 'screen_automation_service.dart';
 import 'settings_service.dart';
 import 'todo_service.dart';
@@ -137,7 +137,7 @@ class ProactiveAgentService extends ChangeNotifier {
     // 3. Critical Battery check (< 20%)
     if (SettingsService.instance.proactiveBatteryAlert) {
       try {
-        final battery = await JarvisToolsService.instance.getBatteryStatus();
+        final battery = await GhostToolsService.instance.getBatteryStatus();
         final level = battery['level'] as int;
         final isCharging = battery['isCharging'] as bool;
         if (level > 0 && level <= 20 && !isCharging) {
@@ -246,7 +246,7 @@ class ProactiveAgentService extends ChangeNotifier {
     if (suggestion == null) return;
 
     // Check master auto-speak preference
-    if (!SettingsService.instance.jarvisAutoSpeakEnabled && !forceSpeak) {
+    if (!SettingsService.instance.ghostAutoSpeakEnabled && !forceSpeak) {
       return;
     }
 
@@ -264,7 +264,7 @@ class ProactiveAgentService extends ChangeNotifier {
     }
 
     // Ghost state check: only speak if system is idle (never interrupt user speech or tasks)
-    if (JarvisService.instance.phase != JarvisPhase.idle && !forceSpeak) {
+    if (GhostService.instance.phase != GhostPhase.idle && !forceSpeak) {
       return;
     }
 
@@ -272,7 +272,7 @@ class ProactiveAgentService extends ChangeNotifier {
     _lastProactiveSpokenTime = DateTime.now();
 
     // Trigger proactive speech and hands-free conversational confirmation window
-    await JarvisService.instance.proactivelySpeakAndAwaitConfirmation(suggestion);
+    await GhostService.instance.proactivelySpeakAndAwaitConfirmation(suggestion);
   }
 
   /// Triggers a test proactive prompt for user verification from settings or testing.
@@ -352,13 +352,13 @@ class ProactiveAgentService extends ChangeNotifier {
 
     _currentSuggestion = suggestion;
     notifyListeners();
-    await JarvisService.instance.proactivelySpeakAndAwaitConfirmation(suggestion);
+    await GhostService.instance.proactivelySpeakAndAwaitConfirmation(suggestion);
   }
 
   void dismissSuggestion() {
     _currentSuggestion = null;
-    if (JarvisService.instance.isAwaitingProactiveConfirmation) {
-      JarvisService.instance.dismissProactiveConfirmation();
+    if (GhostService.instance.isAwaitingProactiveConfirmation) {
+      GhostService.instance.dismissProactiveConfirmation();
     }
     notifyListeners();
   }

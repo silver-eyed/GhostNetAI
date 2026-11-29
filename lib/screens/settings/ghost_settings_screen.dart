@@ -7,7 +7,7 @@ import '../../services/app_usage_service.dart';
 import '../../services/commute_traffic_service.dart';
 import '../../services/conversational_memory_service.dart';
 import '../../services/hermes_evolution_service.dart';
-import '../../services/jarvis_service.dart';
+import '../../services/ghost_service.dart';
 import '../../services/macro_recorder_service.dart';
 import '../../services/personality_service.dart';
 import '../../services/phone_storage_service.dart';
@@ -31,20 +31,20 @@ import '../../widgets/polyglot_diplomat_dialog.dart';
 import '../security/code_black_screen.dart';
 import 'permissions_screen.dart';
 
-/// Dedicated configuration suite for all J.A.R.V.I.S. autonomous capabilities:
+/// Dedicated configuration suite for all Ghost autonomous capabilities:
 /// - Always-On Voice & Speech Synthesis
 /// - Personality & Emotional Intelligence
 /// - Self-Evolving Workflows (Hermes Engine)
 /// - Conversational Memory & Data Governance
 /// - Hermes Self-Evolving tri-partite context (SOUL.md, USER.md, AGENT.md)
-class JarvisSettingsScreen extends StatefulWidget {
-  const JarvisSettingsScreen({super.key});
+class GhostSettingsScreen extends StatefulWidget {
+  const GhostSettingsScreen({super.key});
 
   @override
-  State<JarvisSettingsScreen> createState() => _JarvisSettingsScreenState();
+  State<GhostSettingsScreen> createState() => _GhostSettingsScreenState();
 }
 
-class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
+class _GhostSettingsScreenState extends State<GhostSettingsScreen> {
   final _settings = SettingsService.instance;
   final _hermes = HermesEvolutionService.instance;
 
@@ -95,7 +95,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(width: 10),
             const Text(
-              'J.A.R.V.I.S.',
+              'Ghost',
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.2,
@@ -135,7 +135,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
           _directToolsCard(theme),
           const SizedBox(height: 20),
           _sectionTitle('👁️ "Ghost Eye" — Multimodal Camera Perception'),
-          _jarvisEyeCard(theme),
+          _ghostEyeCard(theme),
           const SizedBox(height: 20),
           _sectionTitle('🚀 Stark Superpowers & Cyber Suite'),
           _starkSuperpowersCard(theme),
@@ -179,7 +179,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
   // 0. GHOST Screen (Visual Style) Card
   // ---------------------------------------------------------------------------
   Widget _screenStyleCard(ThemeData theme) {
-    final currentStyle = _settings.jarvisScreenStyle;
+    final currentStyle = _settings.ghostScreenStyle;
 
     return Card(
       child: Padding(
@@ -236,9 +236,9 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     title: 'Arc Reactor',
                     subtitle: '3D Spherical Core & Gyroscope',
                     icon: Icons.blur_circular_rounded,
-                    isSelected: currentStyle == JarvisScreenStyle.arcReactor,
+                    isSelected: currentStyle == GhostScreenStyle.arcReactor,
                     onTap: () async {
-                      await _settings.setJarvisScreenStyle(JarvisScreenStyle.arcReactor);
+                      await _settings.setGhostScreenStyle(GhostScreenStyle.arcReactor);
                       setState(() {});
                     },
                   ),
@@ -250,9 +250,9 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     title: 'Ghost',
                     subtitle: '3D Iron Man Hologram Suit',
                     icon: Icons.accessibility_new_rounded,
-                    isSelected: currentStyle == JarvisScreenStyle.ghost,
+                    isSelected: currentStyle == GhostScreenStyle.ghost,
                     onTap: () async {
-                      await _settings.setJarvisScreenStyle(JarvisScreenStyle.ghost);
+                      await _settings.setGhostScreenStyle(GhostScreenStyle.ghost);
                       setState(() {});
                     },
                   ),
@@ -495,13 +495,13 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 'Desk mode: listens silently in the background, ignores room chatter, and wakes on "Hey Ghost"',
                 style: TextStyle(fontSize: 12),
               ),
-              value: _settings.jarvisAlwaysOn,
+              value: _settings.ghostAlwaysOn,
               onChanged: (val) async {
-                await _settings.setJarvisAlwaysOn(val);
+                await _settings.setGhostAlwaysOn(val);
                 if (val) {
-                  JarvisService.instance.ensureAlwaysOnRunning();
+                  GhostService.instance.ensureAlwaysOnRunning();
                 } else {
-                  JarvisService.instance.stopAlwaysOn();
+                  GhostService.instance.stopAlwaysOn();
                 }
                 setState(() {});
               },
@@ -543,7 +543,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               children: [
                 Expanded(
                   child: DropdownButtonFormField<String>(
-                    initialValue: _settings.jarvisNeuralVoice,
+                    initialValue: _settings.ghostNeuralVoice,
                     isExpanded: true,
                     decoration: InputDecoration(
                       contentPadding: const EdgeInsets.symmetric(
@@ -569,7 +569,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     }).toList(),
                     onChanged: (newVoice) async {
                       if (newVoice != null) {
-                        await _settings.setJarvisNeuralVoice(newVoice);
+                        await _settings.setGhostNeuralVoice(newVoice);
                         setState(() {});
                       }
                     },
@@ -745,13 +745,13 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 'Hermes Engine: automatically detects user intent and engages hardware protocols',
                 style: TextStyle(fontSize: 12),
               ),
-              value: _settings.jarvisWorkflowsEnabled,
+              value: _settings.ghostWorkflowsEnabled,
               onChanged: (val) async {
-                await _settings.setJarvisWorkflowsEnabled(val);
+                await _settings.setGhostWorkflowsEnabled(val);
                 setState(() {});
               },
             ),
-            if (_settings.jarvisWorkflowsEnabled) ...[
+            if (_settings.ghostWorkflowsEnabled) ...[
               const SizedBox(height: 8),
               Text(
                 'ACTIVE HARDWARE PROTOCOLS',
@@ -1071,7 +1071,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       }
                       await FlutterOverlayWindow.showOverlay(
                         enableDrag: true,
-                        overlayTitle: 'J.A.R.V.I.S. HUD',
+                        overlayTitle: 'Ghost HUD',
                         overlayContent: 'Stark Arc Reactor Core Active',
                         flag: OverlayFlag.defaultFlag,
                         visibility: NotificationVisibility.visibilityPublic,
@@ -1087,7 +1087,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Floats over any browser or app. Glows Cyan on standby, turns Emerald Green when listening to your voice, and transitions to Solar Gold when computing or speaking.\n\nTap "Summarize Screen" from any webpage or article to receive an articulate executive briefing spoken aloud by J.A.R.V.I.S.',
+              'Floats over any browser or app. Glows Cyan on standby, turns Emerald Green when listening to your voice, and transitions to Solar Gold when computing or speaking.\n\nTap "Summarize Screen" from any webpage or article to receive an articulate executive briefing spoken aloud by Ghost',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
                 height: 1.4,
@@ -1153,7 +1153,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'J.A.R.V.I.S. no longer navigates phone settings or taps the screen for routine diagnostic tasks. Hardware specifications, top launcher applications, screen time statistics, and file system creation execute via direct Android APIs.',
+              'Ghost no longer navigates phone settings or taps the screen for routine diagnostic tasks. Hardware specifications, top launcher applications, screen time statistics, and file system creation execute via direct Android APIs.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
                 height: 1.4,
@@ -1207,7 +1207,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   icon: const Icon(Icons.note_add_outlined, size: 14),
                   label: const Text('Write Song File', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
-                    const song = 'Electric Horizons by J.A.R.V.I.S.\nNeon pulses through the titanium frame...';
+                    const song = 'Electric Horizons by Ghost\nNeon pulses through the titanium frame...';
                     final res = await PhoneStorageService.instance.createFile(
                       fileName: 'song.txt',
                       content: song,
@@ -1233,7 +1233,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
   // ---------------------------------------------------------------------------
   // 3b. "Ghost Eye" Multimodal Camera & Optical Perception Card
   // ---------------------------------------------------------------------------
-  Widget _jarvisEyeCard(ThemeData theme) {
+  Widget _ghostEyeCard(ThemeData theme) {
     final vision = VisionPerceptionService.instance;
 
     return Card(
@@ -1252,9 +1252,9 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 'Real-time camera snapshot & optical analysis (inspects objects, documents, physical errors, receipts, circuit boards) with LLM visual synthesis',
                 style: TextStyle(fontSize: 12),
               ),
-              value: _settings.jarvisEyeEnabled,
+              value: _settings.ghostEyeEnabled,
               onChanged: (val) async {
-                await _settings.setJarvisEyeEnabled(val);
+                await _settings.setGhostEyeEnabled(val);
                 setState(() {});
               },
             ),
@@ -2131,13 +2131,13 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 'Ghost speaks aloud to prompt you about night mode, study sessions, upcoming meetings, and remaining to-dos',
                 style: TextStyle(fontSize: 12),
               ),
-              value: _settings.jarvisAutoSpeakEnabled,
+              value: _settings.ghostAutoSpeakEnabled,
               onChanged: (val) async {
-                await _settings.setJarvisAutoSpeakEnabled(val);
+                await _settings.setGhostAutoSpeakEnabled(val);
                 setState(() {});
               },
             ),
-            if (_settings.jarvisAutoSpeakEnabled) ...[
+            if (_settings.ghostAutoSpeakEnabled) ...[
               const Divider(height: 20),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,

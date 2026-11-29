@@ -206,7 +206,7 @@ class AirspaceRadarService extends ChangeNotifier {
     ];
   }
 
-  /// Spoken natural telemetry summary for J.A.R.V.I.S.
+  /// Spoken natural telemetry summary for Ghost
   Future<String> getSpokenAirspaceReport() async {
     await scanAirspace();
     final count = _nearbyFlights.length;

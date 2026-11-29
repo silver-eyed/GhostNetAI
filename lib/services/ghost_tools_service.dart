@@ -17,7 +17,7 @@ import 'system_control_service.dart';
 import 'system_diagnostics_service.dart';
 import 'workflow_service.dart';
 
-/// Real-time tools powering the J.A.R.V.I.S. intelligence core:
+/// Real-time tools powering the Ghost intelligence core:
 /// - Real-Time Breaking News (Google News Live RSS Feed)
 /// - Live Web Search (DuckDuckGo & Wikipedia APIs)
 /// - Real-Time Weather (wttr.in)
@@ -25,9 +25,9 @@ import 'workflow_service.dart';
 /// - Hardware Telemetry (Battery, Flashlight/Torch, Volume, Brightness)
 /// - Temporal Computations (Exact Local & World Times)
 /// - App Launching & Contact Dialer
-class JarvisToolsService {
-  JarvisToolsService._();
-  static final JarvisToolsService instance = JarvisToolsService._();
+class GhostToolsService {
+  GhostToolsService._();
+  static final GhostToolsService instance = GhostToolsService._();
 
   static const MethodChannel _channel =
       MethodChannel('com.privateagent/accessibility');

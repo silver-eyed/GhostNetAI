@@ -5,24 +5,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../services/air_gesture_service.dart';
-import '../services/jarvis_service.dart';
+import '../services/ghost_service.dart';
 import '../services/macro_recorder_service.dart';
 import '../services/proactive_agent_service.dart';
 import '../services/settings_service.dart';
 import 'air_gestures_hud_widget.dart';
 import 'brain_dump_dialog.dart';
 
-/// Next-Generation Stark Industries J.A.R.V.I.S. 3D Hologram Consciousness Core.
+/// Next-Generation Stark Industries Ghost 3D Hologram Consciousness Core.
 ///
 /// Features:
-/// - Movie-accurate floating 3D spherical AI consciousness matrix from Iron Man / Avengers (jarvi.jpg).
+/// - Movie-accurate floating 3D spherical AI consciousness matrix from Iron Man / Avengers (the source image).
 /// - Zero floor pedestal / zero bottom light: floats freely in zero-gravity space.
 /// - Pure OLED Obsidian Black void backdrop with subtle celestial quantum field.
 /// - Mid-Screen Tap-to-Talk activation with tactile haptic and holographic sonic ripple feedback.
 /// - Zero on-screen chat message clutter or bottom mic docks — pure cinematic holographic entity.
 /// - Dynamic real-time color shifting:
 ///   * LISTENING / IDLE: Electric Arc-Reactor Cyan (0xFF4DFF88).
-///   * SPEAKING: Radiant Stark Amber / Solar Gold (0xFFFFB300) directly matching jarvi.jpg.
+///   * SPEAKING: Radiant Stark Amber / Solar Gold (0xFFFFB300) directly matching the source image.
 ///   * COMPUTING / THINKING: High-Energy Quantum Fusion Violet-Gold (0xFFBA68C8).
 /// - Ultra-cool, interesting 3D live animation:
 ///   * Multi-axis gyroscopic 3D rotation with precession & perspective depth.
@@ -31,16 +31,16 @@ import 'brain_dump_dialog.dart';
 ///   * Pulsating white-hot quantum singularity core with concentric acoustic shockwaves and multi-ray coronal flares.
 ///   * Orbiting quantum data nodes and floating photon spark particles.
 ///   * Organic spatial floating & pacing, plus full interactive touch drag anywhere on screen.
-class JarvisHudWidget extends StatefulWidget {
-  const JarvisHudWidget({super.key});
+class GhostHudWidget extends StatefulWidget {
+  const GhostHudWidget({super.key});
 
   @override
-  State<JarvisHudWidget> createState() => _JarvisHudWidgetState();
+  State<GhostHudWidget> createState() => _GhostHudWidgetState();
 }
 
-class _JarvisHudWidgetState extends State<JarvisHudWidget>
+class _GhostHudWidgetState extends State<GhostHudWidget>
     with TickerProviderStateMixin {
-  final _jarvis = JarvisService.instance;
+  final _ghost = GhostService.instance;
 
   late final AnimationController _pacingController;
   late final AnimationController _ringsController;
@@ -94,7 +94,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
     _colorController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 400),
-      value: _jarvis.phase == JarvisPhase.speaking ? 1.0 : 0.0,
+      value: _ghost.phase == GhostPhase.speaking ? 1.0 : 0.0,
     );
 
     // Sonic ripple expanding from mid-screen tap location
@@ -103,11 +103,11 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
       duration: const Duration(milliseconds: 650),
     );
 
-    _jarvis.addListener(_onJarvisUpdate);
+    _ghost.addListener(_onGhostUpdate);
     SettingsService.instance.addListener(_onSettingsUpdate);
     ProactiveAgentService.instance.addListener(_onProactiveUpdate);
     ProactiveAgentService.instance.evaluateProactiveNeeds();
-    _jarvis.onEnterJarvisMode();
+    _ghost.onEnterGhostMode();
   }
 
   void _onSettingsUpdate() {
@@ -116,10 +116,10 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
 
   @override
   void dispose() {
-    _jarvis.removeListener(_onJarvisUpdate);
+    _ghost.removeListener(_onGhostUpdate);
     SettingsService.instance.removeListener(_onSettingsUpdate);
     ProactiveAgentService.instance.removeListener(_onProactiveUpdate);
-    _jarvis.onExitJarvisMode();
+    _ghost.onExitGhostMode();
     _pacingController.dispose();
     _ringsController.dispose();
     _pulseController.dispose();
@@ -139,31 +139,31 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
       _tapPosition = localPosition;
     });
     _rippleController.forward(from: 0.0);
-    _jarvis.toggleListening();
+    _ghost.toggleListening();
   }
 
   void _onProactiveUpdate() {
     if (mounted) setState(() {});
   }
 
-  void _onJarvisUpdate() {
+  void _onGhostUpdate() {
     if (!mounted) return;
-    final phase = _jarvis.phase;
+    final phase = _ghost.phase;
 
     // Smoothly morph color based on current state
-    if (phase == JarvisPhase.speaking) {
+    if (phase == GhostPhase.speaking) {
       _colorController.animateTo(
         1.0,
         duration: const Duration(milliseconds: 350),
         curve: Curves.easeInOut,
       );
-    } else if (phase == JarvisPhase.listening) {
+    } else if (phase == GhostPhase.listening) {
       _colorController.animateTo(
         0.0,
         duration: const Duration(milliseconds: 350),
         curve: Curves.easeInOut,
       );
-    } else if (phase == JarvisPhase.thinking) {
+    } else if (phase == GhostPhase.thinking) {
       _colorController.animateTo(
         0.5,
         duration: const Duration(milliseconds: 400),
@@ -208,7 +208,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
       builder: (context, _) {
         final goldFactor = _colorController.value;
         final themeColor = _getDynamicThemeColor(goldFactor);
-        final isListening = _jarvis.phase == JarvisPhase.listening;
+        final isListening = _ghost.phase == GhostPhase.listening;
 
         return Container(
           color: const Color(0xFF000000),
@@ -217,7 +217,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
               // 1. Quantum Holographic Starfield / Matrix Grid
               Positioned.fill(
                 child: CustomPaint(
-                  painter: JarvisCyberGridPainter(color: themeColor),
+                  painter: GhostCyberGridPainter(color: themeColor),
                 ),
               ),
 
@@ -225,7 +225,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
               Positioned.fill(
                 child: IgnorePointer(
                   child: CustomPaint(
-                    painter: JarvisCornerBracketsPainter(color: themeColor),
+                    painter: GhostCornerBracketsPainter(color: themeColor),
                   ),
                 ),
               ),
@@ -355,13 +355,13 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                               ]),
                               builder: (context, _) {
                                 return CustomPaint(
-                                  foregroundPainter: JarvisTapRipplePainter(
+                                  foregroundPainter: GhostTapRipplePainter(
                                     tapPosition: _tapPosition,
                                     progress: _rippleController.value,
                                     color: themeColor,
                                   ),
-                                  child: SettingsService.instance.jarvisScreenStyle ==
-                                          JarvisScreenStyle.ghost
+                                  child: SettingsService.instance.ghostScreenStyle ==
+                                          GhostScreenStyle.ghost
                                       ? _buildHologramSuitStage(
                                           arenaWidth: arenaWidth,
                                           arenaHeight: arenaHeight,
@@ -392,7 +392,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                             ListenableBuilder(
                               listenable: SettingsService.instance,
                               builder: (context, _) {
-                                final isAlwaysOn = SettingsService.instance.jarvisAlwaysOn;
+                                final isAlwaysOn = SettingsService.instance.ghostAlwaysOn;
                                 final onColor = const Color(0xFF4DFF88);
                                 final offColor = Colors.white.withValues(alpha: 0.45);
                                 final color = isAlwaysOn ? onColor : offColor;
@@ -401,11 +401,11 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                                   onTap: () async {
                                     HapticFeedback.mediumImpact();
                                     final next = !isAlwaysOn;
-                                    await SettingsService.instance.setJarvisAlwaysOn(next);
+                                    await SettingsService.instance.setGhostAlwaysOn(next);
                                     if (next) {
-                                      JarvisService.instance.ensureAlwaysOnRunning();
+                                      GhostService.instance.ensureAlwaysOnRunning();
                                     } else {
-                                      JarvisService.instance.stopAlwaysOn();
+                                      GhostService.instance.stopAlwaysOn();
                                     }
                                   },
                                   child: Container(
@@ -506,7 +506,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                             GestureDetector(
                               onTap: () async {
                                 HapticFeedback.mediumImpact();
-                                _jarvis.processCommand('self evolve');
+                                _ghost.processCommand('self evolve');
                               },
                               child: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
@@ -611,15 +611,15 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                             ListenableBuilder(
                               listenable: SettingsService.instance,
                               builder: (context, _) {
-                                final style = SettingsService.instance.jarvisScreenStyle;
-                                final isArc = style == JarvisScreenStyle.arcReactor;
+                                final style = SettingsService.instance.ghostScreenStyle;
+                                final isArc = style == GhostScreenStyle.arcReactor;
                                 final podColor = isArc ? const Color(0xFF4DFF88) : const Color(0xFF64FFDA);
 
                                 return GestureDetector(
                                   onTap: () {
                                     HapticFeedback.mediumImpact();
-                                    final next = isArc ? JarvisScreenStyle.ghost : JarvisScreenStyle.arcReactor;
-                                    SettingsService.instance.setJarvisScreenStyle(next);
+                                    final next = isArc ? GhostScreenStyle.ghost : GhostScreenStyle.arcReactor;
+                                    SettingsService.instance.setGhostScreenStyle(next);
                                   },
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
@@ -668,9 +668,9 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                                   onTap: () {
                                     HapticFeedback.mediumImpact();
                                     if (isRec) {
-                                      _jarvis.processCommand('save macro');
+                                      _ghost.processCommand('save macro');
                                     } else {
-                                      _jarvis.processCommand('record macro Custom Task');
+                                      _ghost.processCommand('record macro Custom Task');
                                     }
                                   },
                                   child: Container(
@@ -719,12 +719,12 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                       child: Text(
                         isListening
                             ? 'LISTENING // TAP TO FINISH'
-                            : (_jarvis.phase == JarvisPhase.thinking
+                            : (_ghost.phase == GhostPhase.thinking
                                 ? 'COMPUTING RESPONSE...'
                                 : 'TAP SCREEN TO COMMUNICATE'),
                         style: TextStyle(
                           color: themeColor.withValues(
-                            alpha: isListening || _jarvis.phase == JarvisPhase.thinking ? 0.55 : 0.22,
+                            alpha: isListening || _ghost.phase == GhostPhase.thinking ? 0.55 : 0.22,
                           ),
                           fontSize: 9.5,
                           fontWeight: FontWeight.w600,
@@ -743,7 +743,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
     );
   }
 
-  /// Builds the 3D sentient spherical consciousness hologram from jarvi.jpg with
+  /// Builds the 3D sentient spherical consciousness hologram from the source image with
   /// multi-axis rotation, 360-degree radial audio visualizer, dynamic color morphing (Cyan vs Gold),
   /// and zero floor base/light beam for pure levitating zero-gravity visuals.
   Widget _buildLivingSphereStage({
@@ -751,11 +751,11 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
     required double arenaHeight,
     required double sphereDiameter,
   }) {
-    final phase = _jarvis.phase;
-    final isSpeaking = phase == JarvisPhase.speaking;
-    final isListening = phase == JarvisPhase.listening;
-    final isThinking = phase == JarvisPhase.thinking;
-    final soundLevel = _jarvis.soundLevel;
+    final phase = _ghost.phase;
+    final isSpeaking = phase == GhostPhase.speaking;
+    final isListening = phase == GhostPhase.listening;
+    final isThinking = phase == GhostPhase.thinking;
+    final soundLevel = _ghost.soundLevel;
 
     final t = _pacingController.value * 2 * math.pi;
     final goldFactor = _colorController.value;
@@ -840,7 +840,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                 // A. Multi-Layer Radial Back-Glow Aura
                 Positioned.fill(
                   child: CustomPaint(
-                    painter: JarvisAuraPainter(
+                    painter: GhostAuraPainter(
                       color: themeColor,
                       pulse: _pulseController.value,
                       isSpeaking: isSpeaking,
@@ -851,7 +851,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                 // B. 360-Degree Circular Radial Audio Equalizer Spikes
                 Positioned.fill(
                   child: CustomPaint(
-                    painter: JarvisCircularVocalSpectrumPainter(
+                    painter: GhostCircularVocalSpectrumPainter(
                       color: themeColor,
                       wave: _waveController.value,
                       soundLevel: soundLevel,
@@ -870,17 +870,17 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                       Opacity(
                         opacity: (1.0 - goldFactor).clamp(0.0, 1.0),
                         child: Image.asset(
-                          'assets/images/jarvis_core_cyan.png',
+                          'assets/images/ghost_core_cyan.png',
                           width: sphereDiameter,
                           height: sphereDiameter,
                           fit: BoxFit.contain,
                         ),
                       ),
-                      // Gold Layer (Active when Speaking, directly matching jarvi.jpg)
+                      // Gold Layer (Active when Speaking, directly matching the source image)
                       Opacity(
                         opacity: goldFactor.clamp(0.0, 1.0),
                         child: Image.asset(
-                          'assets/images/jarvis_core_gold.png',
+                          'assets/images/ghost_core_gold.png',
                           width: sphereDiameter,
                           height: sphereDiameter,
                           fit: BoxFit.contain,
@@ -893,7 +893,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                 // D. Triple-Ring 3D Armillary Gyroscope Orbital Bands
                 Positioned.fill(
                   child: CustomPaint(
-                    painter: JarvisOrbitalRingsPainter(
+                    painter: GhostOrbitalRingsPainter(
                       color: themeColor,
                       rotation: _ringsController.value,
                       isSpeaking: isSpeaking,
@@ -905,7 +905,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                 // E. Live Speaking Acoustic Shockwaves, Singularity Pulsar & Coronal Rays
                 Positioned.fill(
                   child: CustomPaint(
-                    painter: JarvisCoreAcousticWavePainter(
+                    painter: GhostCoreAcousticWavePainter(
                       color: themeColor,
                       wave: _waveController.value,
                       soundLevel: soundLevel,
@@ -919,7 +919,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                 // F. Floating Quantum Energy Nodes & Holographic Scanlines
                 Positioned.fill(
                   child: CustomPaint(
-                    painter: JarvisHologramFxPainter(
+                    painter: GhostHologramFxPainter(
                       color: themeColor,
                       pulse: _pulseController.value,
                       sparksProgress: _sparkController.value,
@@ -952,9 +952,9 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
     required double arenaWidth,
     required double arenaHeight,
   }) {
-    final phase = _jarvis.phase;
-    final isSpeaking = phase == JarvisPhase.speaking;
-    final isListening = phase == JarvisPhase.listening;
+    final phase = _ghost.phase;
+    final isSpeaking = phase == GhostPhase.speaking;
+    final isListening = phase == GhostPhase.listening;
 
     final goldFactor = _colorController.value;
     final themeColor = _getDynamicThemeColor(goldFactor);
@@ -985,7 +985,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
         // 1. Holographic Floor Emitter Pedestal
         Positioned.fill(
           child: CustomPaint(
-            painter: JarvisEmitterPedestalPainter(
+            painter: GhostEmitterPedestalPainter(
               progress: _ringsController.value,
               color: themeColor,
               active: isSpeaking || isListening,
@@ -1029,7 +1029,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                   // 3D Orbital Holographic Torso Rings (Moving orbital animations like Arc Reactor)
                   Positioned.fill(
                     child: CustomPaint(
-                      painter: JarvisHoloTorsoRingsPainter(
+                      painter: GhostHoloTorsoRingsPainter(
                         ringProgress: _ringsController.value,
                         color: themeColor,
                         active: isSpeaking || isListening,
@@ -1041,7 +1041,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                   Opacity(
                     opacity: cyanOpacity,
                     child: Image(
-                      image: _hologramImage('assets/images/jarvis_male_hologram.png'),
+                      image: _hologramImage('assets/images/ghost_male_hologram.png'),
                       width: avatarWidth,
                       height: avatarHeight,
                       fit: BoxFit.contain,
@@ -1053,7 +1053,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                     Opacity(
                       opacity: purpleOpacity,
                       child: Image(
-                        image: _hologramImage('assets/images/jarvis_male_hologram_purple.png'),
+                        image: _hologramImage('assets/images/ghost_male_hologram_purple.png'),
                         width: avatarWidth,
                         height: avatarHeight,
                         fit: BoxFit.contain,
@@ -1065,7 +1065,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                     Opacity(
                       opacity: goldOpacity,
                       child: Image(
-                        image: _hologramImage('assets/images/jarvis_male_hologram_gold.png'),
+                        image: _hologramImage('assets/images/ghost_male_hologram_gold.png'),
                         width: avatarWidth,
                         height: avatarHeight,
                         fit: BoxFit.contain,
@@ -1099,7 +1099,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                   if (isSpeaking || isListening)
                     Positioned.fill(
                       child: CustomPaint(
-                        painter: JarvisChestSonicWavePainter(
+                        painter: GhostChestSonicWavePainter(
                           waveProgress: _waveController.value,
                           color: themeColor,
                           active: true,
@@ -1111,7 +1111,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                   Positioned.fill(
                     child: IgnorePointer(
                       child: CustomPaint(
-                        painter: JarvisSuitScanlinePainter(
+                        painter: GhostSuitScanlinePainter(
                           progress: _pulseController.value,
                           color: themeColor,
                         ),
@@ -1148,8 +1148,8 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
   }
 
   Widget _buildSideTelemetryRight(Color color) {
-    final currentStyle = SettingsService.instance.jarvisScreenStyle;
-    final isArc = currentStyle == JarvisScreenStyle.arcReactor;
+    final currentStyle = SettingsService.instance.ghostScreenStyle;
+    final isArc = currentStyle == GhostScreenStyle.arcReactor;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -1174,8 +1174,8 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
 
   /// Subtle status pill (ONLY appears when actively listening, computing, or executing tasks)
   Widget _buildDynamicStatusPill() {
-    if (_jarvis.phase == JarvisPhase.idle ||
-        _jarvis.phase == JarvisPhase.speaking) {
+    if (_ghost.phase == GhostPhase.idle ||
+        _ghost.phase == GhostPhase.speaking) {
       return const SizedBox(height: 14);
     }
 
@@ -1183,20 +1183,20 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
     String label;
     IconData icon;
 
-    switch (_jarvis.phase) {
-      case JarvisPhase.listening:
+    switch (_ghost.phase) {
+      case GhostPhase.listening:
         color = const Color(0xFF4DFF88);
         label = 'LISTENING';
         icon = Icons.graphic_eq_rounded;
         break;
-      case JarvisPhase.thinking:
+      case GhostPhase.thinking:
         color = const Color(0xFFFFD700);
         label = 'COMPUTING';
         icon = Icons.psychology_outlined;
         break;
-      case JarvisPhase.executing:
+      case GhostPhase.executing:
         color = const Color(0xFFFF9100);
-        final step = _jarvis.currentStep;
+        final step = _ghost.currentStep;
         label = step > 0 ? 'AUTOMATION STEP #$step' : 'TASK IN PROGRESS';
         icon = Icons.bolt_rounded;
         break;
@@ -1204,7 +1204,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
         return const SizedBox(height: 14);
     }
 
-    final isExecuting = _jarvis.phase == JarvisPhase.executing;
+    final isExecuting = _ghost.phase == GhostPhase.executing;
 
     return Padding(
       padding: const EdgeInsets.only(top: 8, bottom: 4),
@@ -1240,7 +1240,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
             if (isExecuting) ...[
               const SizedBox(width: 10),
               GestureDetector(
-                onTap: _jarvis.abortTask,
+                onTap: _ghost.abortTask,
                 child: Container(
                   padding: const EdgeInsets.all(2.5),
                   decoration: const BoxDecoration(
@@ -1322,7 +1322,7 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
               HapticFeedback.lightImpact();
               final goal = suggestion.actionGoal;
               proactive.dismissSuggestion();
-              _jarvis.processCommand(goal);
+              _ghost.processCommand(goal);
             },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -1363,9 +1363,9 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
 }
 
 /// Paints an ultra-minimal, aesthetic holographic quantum starfield/matrix
-class JarvisCyberGridPainter extends CustomPainter {
+class GhostCyberGridPainter extends CustomPainter {
   final Color color;
-  const JarvisCyberGridPainter({this.color = const Color(0xFF4DFF88)});
+  const GhostCyberGridPainter({this.color = const Color(0xFF4DFF88)});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1393,15 +1393,15 @@ class JarvisCyberGridPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant JarvisCyberGridPainter oldDelegate) =>
+  bool shouldRepaint(covariant GhostCyberGridPainter oldDelegate) =>
       oldDelegate.color != color;
 }
 
 /// Paints the futuristic Stark HUD corner brackets with dynamic color
-class JarvisCornerBracketsPainter extends CustomPainter {
+class GhostCornerBracketsPainter extends CustomPainter {
   final Color color;
 
-  const JarvisCornerBracketsPainter({this.color = const Color(0xFF4DFF88)});
+  const GhostCornerBracketsPainter({this.color = const Color(0xFF4DFF88)});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1443,17 +1443,17 @@ class JarvisCornerBracketsPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant JarvisCornerBracketsPainter oldDelegate) =>
+  bool shouldRepaint(covariant GhostCornerBracketsPainter oldDelegate) =>
       oldDelegate.color != color;
 }
 
 /// Renders an expanding holographic sonic ripple from the tap location
-class JarvisTapRipplePainter extends CustomPainter {
+class GhostTapRipplePainter extends CustomPainter {
   final Offset? tapPosition;
   final double progress;
   final Color color;
 
-  const JarvisTapRipplePainter({
+  const GhostTapRipplePainter({
     required this.tapPosition,
     required this.progress,
     required this.color,
@@ -1484,7 +1484,7 @@ class JarvisTapRipplePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant JarvisTapRipplePainter oldDelegate) {
+  bool shouldRepaint(covariant GhostTapRipplePainter oldDelegate) {
     return oldDelegate.progress != progress ||
         oldDelegate.tapPosition != tapPosition ||
         oldDelegate.color != color;
@@ -1492,14 +1492,14 @@ class JarvisTapRipplePainter extends CustomPainter {
 }
 
 /// Renders 360-degree circular radial frequency spectrum equalizer around the sphere
-class JarvisCircularVocalSpectrumPainter extends CustomPainter {
+class GhostCircularVocalSpectrumPainter extends CustomPainter {
   final Color color;
   final double wave;
   final double soundLevel;
   final bool isSpeaking;
   final bool isListening;
 
-  const JarvisCircularVocalSpectrumPainter({
+  const GhostCircularVocalSpectrumPainter({
     required this.color,
     required this.wave,
     required this.soundLevel,
@@ -1553,18 +1553,18 @@ class JarvisCircularVocalSpectrumPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(
-          covariant JarvisCircularVocalSpectrumPainter oldDelegate) =>
+          covariant GhostCircularVocalSpectrumPainter oldDelegate) =>
       true;
 }
 
 /// 3D Tilted Gyroscopic Armillary Quantum Data Rings with tick markings and orbiting satellites
-class JarvisOrbitalRingsPainter extends CustomPainter {
+class GhostOrbitalRingsPainter extends CustomPainter {
   final Color color;
   final double rotation;
   final bool isSpeaking;
   final bool isThinking;
 
-  const JarvisOrbitalRingsPainter({
+  const GhostOrbitalRingsPainter({
     required this.color,
     required this.rotation,
     required this.isSpeaking,
@@ -1651,12 +1651,12 @@ class JarvisOrbitalRingsPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant JarvisOrbitalRingsPainter oldDelegate) => true;
+  bool shouldRepaint(covariant GhostOrbitalRingsPainter oldDelegate) => true;
 }
 
 /// Renders acoustic energy shockwaves, pulsating nuclear pulsar singularity,
 /// and coronal ray flares rippling from the central core of the consciousness sphere.
-class JarvisCoreAcousticWavePainter extends CustomPainter {
+class GhostCoreAcousticWavePainter extends CustomPainter {
   final Color color;
   final double wave;
   final double soundLevel;
@@ -1664,7 +1664,7 @@ class JarvisCoreAcousticWavePainter extends CustomPainter {
   final bool isListening;
   final double goldFactor;
 
-  const JarvisCoreAcousticWavePainter({
+  const GhostCoreAcousticWavePainter({
     required this.color,
     required this.wave,
     required this.soundLevel,
@@ -1759,17 +1759,17 @@ class JarvisCoreAcousticWavePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant JarvisCoreAcousticWavePainter oldDelegate) =>
+  bool shouldRepaint(covariant GhostCoreAcousticWavePainter oldDelegate) =>
       true;
 }
 
 /// Renders smooth multi-layer radial backlight aura behind the consciousness sphere
-class JarvisAuraPainter extends CustomPainter {
+class GhostAuraPainter extends CustomPainter {
   final Color color;
   final double pulse;
   final bool isSpeaking;
 
-  const JarvisAuraPainter({
+  const GhostAuraPainter({
     required this.color,
     required this.pulse,
     required this.isSpeaking,
@@ -1799,17 +1799,17 @@ class JarvisAuraPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant JarvisAuraPainter oldDelegate) => true;
+  bool shouldRepaint(covariant GhostAuraPainter oldDelegate) => true;
 }
 
 /// Floating quantum energy spark particles and holographic scanlines
-class JarvisHologramFxPainter extends CustomPainter {
+class GhostHologramFxPainter extends CustomPainter {
   final Color color;
   final double pulse;
   final double sparksProgress;
   final bool isSpeaking;
 
-  const JarvisHologramFxPainter({
+  const GhostHologramFxPainter({
     required this.color,
     required this.pulse,
     required this.sparksProgress,
@@ -1865,16 +1865,16 @@ class JarvisHologramFxPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant JarvisHologramFxPainter oldDelegate) => true;
+  bool shouldRepaint(covariant GhostHologramFxPainter oldDelegate) => true;
 }
 
 /// Renders the rotating circular holographic projection pedestal beneath the 3D Iron Man suit
-class JarvisEmitterPedestalPainter extends CustomPainter {
+class GhostEmitterPedestalPainter extends CustomPainter {
   final double progress;
   final Color color;
   final bool active;
 
-  JarvisEmitterPedestalPainter({
+  GhostEmitterPedestalPainter({
     required this.progress,
     required this.color,
     required this.active,
@@ -1977,16 +1977,16 @@ class JarvisEmitterPedestalPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant JarvisEmitterPedestalPainter oldDelegate) => true;
+  bool shouldRepaint(covariant GhostEmitterPedestalPainter oldDelegate) => true;
 }
 
 /// 3D Orbital Holographic Torso Rings floating around the Suit
-class JarvisHoloTorsoRingsPainter extends CustomPainter {
+class GhostHoloTorsoRingsPainter extends CustomPainter {
   final double ringProgress;
   final Color color;
   final bool active;
 
-  JarvisHoloTorsoRingsPainter({
+  GhostHoloTorsoRingsPainter({
     required this.ringProgress,
     required this.color,
     required this.active,
@@ -2057,16 +2057,16 @@ class JarvisHoloTorsoRingsPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant JarvisHoloTorsoRingsPainter oldDelegate) => true;
+  bool shouldRepaint(covariant GhostHoloTorsoRingsPainter oldDelegate) => true;
 }
 
 /// Renders acoustic sonic shockwaves emanating from the chest Arc Reactor of the 3D Hologram Suit
-class JarvisChestSonicWavePainter extends CustomPainter {
+class GhostChestSonicWavePainter extends CustomPainter {
   final double waveProgress;
   final Color color;
   final bool active;
 
-  JarvisChestSonicWavePainter({
+  GhostChestSonicWavePainter({
     required this.waveProgress,
     required this.color,
     required this.active,
@@ -2095,15 +2095,15 @@ class JarvisChestSonicWavePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant JarvisChestSonicWavePainter oldDelegate) => true;
+  bool shouldRepaint(covariant GhostChestSonicWavePainter oldDelegate) => true;
 }
 
 /// High-tech horizontal raster scanlines sweeping down the 3D Hologram Suit
-class JarvisSuitScanlinePainter extends CustomPainter {
+class GhostSuitScanlinePainter extends CustomPainter {
   final double progress;
   final Color color;
 
-  JarvisSuitScanlinePainter({
+  GhostSuitScanlinePainter({
     required this.progress,
     required this.color,
   });
@@ -2137,5 +2137,5 @@ class JarvisSuitScanlinePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant JarvisSuitScanlinePainter oldDelegate) => true;
+  bool shouldRepaint(covariant GhostSuitScanlinePainter oldDelegate) => true;
 }

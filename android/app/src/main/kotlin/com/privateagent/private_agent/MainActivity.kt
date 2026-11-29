@@ -282,13 +282,13 @@ class MainActivity : FlutterActivity() {
             if (isNear) {
                 if (proximityNearTime == 0L) {
                     proximityNearTime = now
-                    android.util.Log.d("JARVIS_GESTURE", "Proximity near started at $now")
+                    android.util.Log.d("GHOST_GESTURE", "Proximity near started at $now")
                 }
             } else {
                 if (proximityNearTime > 0L) {
                     val duration = now - proximityNearTime
                     proximityNearTime = 0L
-                    android.util.Log.d("JARVIS_GESTURE", "Proximity far: duration=${duration}ms")
+                    android.util.Log.d("GHOST_GESTURE", "Proximity far: duration=${duration}ms")
 
                     if (duration in 25..800) {
                         val waveDelta = now - lastWaveTime
@@ -423,19 +423,8 @@ class MainActivity : FlutterActivity() {
     private fun containsWakeWord(text: String): Boolean {
         val lower = text.lowercase()
         return lower.contains("ghost") ||
-               lower.contains("javis") ||
-               lower.contains("jervis") ||
-               lower.contains("jarves") ||
-               lower.contains("jarvice") ||
-               lower.contains("charvis") ||
-               lower.contains("travis") ||
-               lower.contains("service") ||
-               lower.contains("davis") ||
-               lower.contains("davies") ||
-               lower.contains("harvest") ||
-               lower.contains("jarvi") ||
-               lower.contains("google") ||
-               lower.contains("j.a.r.v.i.s")
+                                                                                                                                                                                    lower.contains("google") ||
+               lower.contains("Ghost")
     }
 
     private fun safeCancelAndDestroy() {
@@ -454,7 +443,7 @@ class MainActivity : FlutterActivity() {
         // to request audio focus (AUDIOFOCUS_GAIN_TRANSIENT), which causes active media players
         // (YouTube, Spotify, etc.) to pause and resume in an endless loop.
         if (isMediaPlaybackActive()) {
-            android.util.Log.d("JARVIS_VOICE", "Media/Music playback is active on device. Deferring SpeechRecognizer restart.")
+            android.util.Log.d("GHOST_VOICE", "Media/Music playback is active on device. Deferring SpeechRecognizer restart.")
             scheduleRestart(1500L)
             return@Runnable
         }
@@ -467,9 +456,9 @@ class MainActivity : FlutterActivity() {
             speechRecognizer = recognizer
             val intent = recognitionIntent ?: buildRecognitionIntent()
             recognizer.startListening(intent)
-            android.util.Log.i("JARVIS_VOICE", "restartRunnable: recognizer restarted cleanly")
+            android.util.Log.i("GHOST_VOICE", "restartRunnable: recognizer restarted cleanly")
         } catch (e: Exception) {
-            android.util.Log.e("JARVIS_VOICE", "restartRunnable failed: ${e.message}")
+            android.util.Log.e("GHOST_VOICE", "restartRunnable failed: ${e.message}")
             safeCancelAndDestroy()
             scheduleRestart(150L)
         }
@@ -507,7 +496,7 @@ class MainActivity : FlutterActivity() {
         }
 
         override fun onError(error: Int) {
-            android.util.Log.i("JARVIS_VOICE", "onError: code=$error, isContinuous=$isContinuousListening")
+            android.util.Log.i("GHOST_VOICE", "onError: code=$error, isContinuous=$isContinuousListening")
             mainHandler.post {
                 speechChannel?.invokeMethod("onSpeechStatus", "error:$error")
             }
@@ -545,7 +534,7 @@ class MainActivity : FlutterActivity() {
         override fun onResults(results: Bundle?) {
             val matches = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
             val best = matches?.firstOrNull { containsWakeWord(it) } ?: matches?.firstOrNull() ?: ""
-            android.util.Log.i("JARVIS_VOICE", "onResults: best='$best', matches=$matches")
+            android.util.Log.i("GHOST_VOICE", "onResults: best='$best', matches=$matches")
             if (best.isNotEmpty()) {
                 mainHandler.post {
                     speechChannel?.invokeMethod(
@@ -617,17 +606,17 @@ class MainActivity : FlutterActivity() {
             // clear media suppression so the command is processed immediately.
             mediaSuppressionUntil = 0L
         } else if (isMediaPlaybackActive()) {
-            android.util.Log.i("JARVIS_VOICE", "startNativeListening: media is playing and manual=false, deferring speech recognition.")
+            android.util.Log.i("GHOST_VOICE", "startNativeListening: media is playing and manual=false, deferring speech recognition.")
             isContinuousListening = continuous
             scheduleRestart(1500L)
             return
         }
 
         if (isContinuousListening && continuous && speechRecognizer != null) {
-            android.util.Log.i("JARVIS_VOICE", "startNativeListening: already listening continuously, skipping redundant restart")
+            android.util.Log.i("GHOST_VOICE", "startNativeListening: already listening continuously, skipping redundant restart")
             return
         }
-        android.util.Log.i("JARVIS_VOICE", "startNativeListening: continuous=$continuous, manual=$manual")
+        android.util.Log.i("GHOST_VOICE", "startNativeListening: continuous=$continuous, manual=$manual")
         isContinuousListening = continuous
         mainHandler.removeCallbacks(restartRunnable)
         isRestartPending = false
@@ -643,7 +632,7 @@ class MainActivity : FlutterActivity() {
                 recognizer.startListening(intent)
                 speechChannel?.invokeMethod("onSpeechStatus", "listening")
             } catch (e: Exception) {
-                android.util.Log.e("JARVIS_VOICE", "startNativeListening failed: ${e.message}")
+                android.util.Log.e("GHOST_VOICE", "startNativeListening failed: ${e.message}")
                 safeCancelAndDestroy()
                 speechChannel?.invokeMethod("onSpeechStatus", "error:${e.message}")
             }
@@ -651,7 +640,7 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun stopNativeListening() {
-        android.util.Log.i("JARVIS_VOICE", "stopNativeListening called")
+        android.util.Log.i("GHOST_VOICE", "stopNativeListening called")
         isContinuousListening = false
         mainHandler.removeCallbacks(restartRunnable)
         isRestartPending = false
@@ -694,7 +683,7 @@ class MainActivity : FlutterActivity() {
                 "notifyMediaStarted" -> {
                     val durationMs = (call.argument<Number>("durationMs")?.toLong()) ?: 30000L
                     mediaSuppressionUntil = System.currentTimeMillis() + durationMs
-                    android.util.Log.i("JARVIS_VOICE", "notifyMediaStarted: suppressing speech recognition for ${durationMs}ms")
+                    android.util.Log.i("GHOST_VOICE", "notifyMediaStarted: suppressing speech recognition for ${durationMs}ms")
                     safeCancelAndDestroy()
                     scheduleRestart(1500L)
                     result.success(true)
@@ -993,7 +982,7 @@ class MainActivity : FlutterActivity() {
                     "captureCameraPhoto" -> {
                         try {
                             val photoDir = File(cacheDir, "camera_snapshots").apply { mkdirs() }
-                            val photoFile = File(photoDir, "jarvis_eye_${System.currentTimeMillis()}.jpg")
+                            val photoFile = File(photoDir, "ghost_eye_${System.currentTimeMillis()}.jpg")
                             currentPhotoPath = photoFile.absolutePath
                             val photoUri = FileProvider.getUriForFile(
                                 this,
