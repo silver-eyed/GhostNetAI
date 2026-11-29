@@ -1037,42 +1037,21 @@ class _GhostHudWidgetState extends State<GhostHudWidget>
                     ),
                   ),
 
-                  // Base Cyan Hologram Suit (Idle / Standby)
+                  // Hologram Suit (tinted by theme color)
                   Opacity(
-                    opacity: cyanOpacity,
-                    child: Image(
-                      image: _hologramImage('assets/images/ghost_male_hologram.png'),
-                      width: avatarWidth,
-                      height: avatarHeight,
-                      fit: BoxFit.contain,
+                    opacity: 1.0,
+                    child: ColorFiltered(
+                      colorFilter: ColorFilter.mode(themeColor, BlendMode.modulate),
+                      child: Image(
+                        image: _hologramImage('assets/images/ghost_male_hologram.png'),
+                        width: avatarWidth,
+                        height: avatarHeight,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
 
-                  // Intermediate Purple Hologram Suit (Thinking / Computing)
-                  if (purpleOpacity > 0.01)
-                    Opacity(
-                      opacity: purpleOpacity,
-                      child: Image(
-                        image: _hologramImage('assets/images/ghost_male_hologram_purple.png'),
-                        width: avatarWidth,
-                        height: avatarHeight,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-
-                  // Gold Hologram Suit (Speaking)
-                  if (goldOpacity > 0.01)
-                    Opacity(
-                      opacity: goldOpacity,
-                      child: Image(
-                        image: _hologramImage('assets/images/ghost_male_hologram_gold.png'),
-                        width: avatarWidth,
-                        height: avatarHeight,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-
-                  // Subtle calm Arc Reactor breathing glow at chest core
+// Subtle calm Arc Reactor breathing glow at chest core
                   Positioned(
                     top: avatarHeight * 0.36,
                     child: Container(
