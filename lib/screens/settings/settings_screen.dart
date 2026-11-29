@@ -1,7 +1,9 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../services/personality_service.dart';
+import '../../services/hologram_image_service.dart';
 import '../../services/settings_service.dart';
 import '../../services/telegram_service.dart';
 import '../../widgets/glass_widgets.dart';
@@ -254,7 +256,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                 _sectionHeader(
                   icon: Icons.shield_rounded,
-                  title: 'Autonomous J.A.R.V.I.S. Core',
+                  title: 'Autonomous GHOST Core',
                   color: const Color(0xFF4DFF88),
                 ),
                 _jarvisCard(),
@@ -290,12 +292,142 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   color: const Color(0xFFF472B6),
                 ),
                 _appearanceCard(),
+                const SizedBox(height: 22),
+
+                _sectionHeader(
+                  icon: Icons.palette_outlined,
+                  title: '🎨 HUD Color',
+                  color: const Color(0xFF4DFF88),
+                ),
+                _hudColorCard(),
+                const SizedBox(height: 22),
+
+                _sectionHeader(
+                  icon: Icons.image_outlined,
+                  title: '🖼️ Custom Hologram',
+                  color: const Color(0xFF4DFF88),
+                ),
+                _hologramUploadCard(),
               ],
             ),
           ),
         ],
       ),
     );
+  }
+
+  Widget _hudColorCard() {
+    final presets = <int, String>{
+      0xFF4DFF88: 'Green',
+      0xFF00E5FF: 'Cyan',
+      0xFF448AFF: 'Blue',
+      0xFFBA68C8: 'Purple',
+      0xFFFF4081: 'Pink',
+      0xFFFF5252: 'Red',
+      0xFFFFB300: 'Gold',
+    };
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('HUD color',
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 14,
+              runSpacing: 12,
+              children: presets.entries.map((e) {
+                final selected = _settings.hudColor == e.key;
+                return GestureDetector(
+                  onTap: () => _settings.setHudColor(e.key),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: Color(e.key),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: selected ? Colors.white : Colors.transparent,
+                              width: 3),
+                          boxShadow: [
+                            BoxShadow(
+                                color: Color(e.key).withValues(alpha: 0.6),
+                                blurRadius: 10),
+                          ],
+                        ),
+                        child: selected
+                            ? const Icon(Icons.check, color: Colors.white, size: 20)
+                            : null,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(e.value, style: const TextStyle(fontSize: 10)),
+                    ],
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _hologramUploadCard() {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Custom hologram',
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+            const SizedBox(height: 8),
+            const Text('Upload any image to turn it into your hologram.',
+                style: TextStyle(fontSize: 12)),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                ElevatedButton.icon(
+                  onPressed: _pickHologramImage,
+                  icon: const Icon(Icons.image_outlined),
+                  label: const Text('Upload image'),
+                ),
+                const SizedBox(width: 12),
+                if (_settings.customHologramPath != null)
+                  TextButton.icon(
+                    onPressed: () => _settings.setCustomHologramPath(null),
+                    icon: const Icon(Icons.restore),
+                    label: const Text('Reset to default'),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _pickHologramImage() async {
+    final picker = ImagePicker();
+    final XFile? file = await picker.pickImage(source: ImageSource.gallery);
+    if (file == null) return;
+    final path = await HologramImageService.makeHologram(file.path);
+    if (!mounted) return;
+    if (path != null && path.isNotEmpty) {
+      await _settings.setCustomHologramPath(path);
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Hologram updated')));
+      }
+    } else if (mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Could not process image')));
+    }
   }
 
   Widget _sectionHeader({
